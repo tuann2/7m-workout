@@ -104,6 +104,43 @@ elif kind == "climber":
     switches = (np.diff(fwd) != 0).sum()
     pr("leg switches in clip", switches)
     pr("seconds per drive (approx)", T / fps / max(switches, 1), "{:.2f}")
+elif kind == "plank":
+    elbow = (ang(J["lsh"], J["lel"], J["lwr"]) + ang(J["rsh"], J["rel"], J["rwr"])) / 2
+    pr("elbow angle (mean)", elbow.mean())
+    up = (J["lsh"] - J["lel"] + J["rsh"] - J["rel"]) / 2
+    pr("upper arm from vertical (mean)", (90 - incl(up)).mean())
+    pr("hip angle shoulder-hip-ankle (mean, 180 = straight)", ang(sh, hp, an).mean())
+    pr("body line shoulder->ankle below horizontal (mean)", -incl(an - sh).mean())
+    leg_len = np.linalg.norm(J["lhip"] - J["lan"], axis=1).mean()
+    pr("hip height wobble, std (x leg)", hp[:, 1].std() / leg_len, "{:.3f}")
+elif kind == "side-plank":
+    pr("hip angle shoulder-hip-ankle (mean)", ang(sh, hp, an).mean())
+    pr("body line shoulder->ankle below horizontal (mean)", -incl(an - sh).mean())
+    low_side = "l" if J["lsh"][:, 1].mean() < J["rsh"][:, 1].mean() else "r"
+    top = "r" if low_side == "l" else "l"
+    pr(f"support side ({low_side}) elbow angle (mean)", ang(J[f"{low_side}sh"], J[f"{low_side}el"], J[f"{low_side}wr"]).mean())
+    sup = J[f"{low_side}sh"] - J[f"{low_side}el"]
+    pr("support upper arm from vertical (mean)", (90 - incl(sup)).mean())
+    pr(f"top arm ({top}) hip-shoulder-wrist (mean)", ang(J[f"{top}hip"], J[f"{top}sh"], J[f"{top}wr"]).mean())
+    pr("feet apart / hip width (mean)", (np.linalg.norm(J["lan"] - J["ran"], axis=1)
+       / np.linalg.norm(J["lhip"] - J["rhip"], axis=1)).mean(), "{:.2f}")
+    leg_len = np.linalg.norm(J["lhip"] - J["lan"], axis=1).mean()
+    pr("hip height wobble, std (x leg)", hp[:, 1].std() / leg_len, "{:.3f}")
+elif kind == "jacks":
+    arm = (ang(J["lhip"], J["lsh"], J["lwr"]) + ang(J["rhip"], J["rsh"], J["rwr"])) / 2
+    elbow = (ang(J["lsh"], J["lel"], J["lwr"]) + ang(J["rsh"], J["rel"], J["rwr"])) / 2
+    width = np.linalg.norm(J["lan"] - J["ran"], axis=1) / np.linalg.norm(J["lhip"] - J["rhip"], axis=1)
+    top = arm.argmax()
+    pr("arm raise hip-shoulder-wrist min / max", f"{arm.min():.0f} / {arm.max():.0f}", "{}")
+    pr("elbow angle at arms-up", elbow[top])
+    pr("elbow angle at arms-down", elbow[arm.argmin()])
+    pr("ankle width / hip width min / max", f"{width.min():.2f} / {width.max():.2f}", "{}")
+    leg_len = np.linalg.norm(J["lhip"] - J["lan"], axis=1).mean()
+    pr("hip rise range (x leg)", (hp[:, 1].max() - hp[:, 1].min()) / leg_len, "{:.3f}")
+    reps = ((arm[1:] > arm.mean()) & (arm[:-1] <= arm.mean())).sum()
+    pr("arm cycles in clip", reps)
+    wide = width > (width.min() + width.max()) / 2
+    pr("share of time feet wide", wide.mean(), "{:.2f}")
 elif kind == "squat":
     knee = (ang(J["lhip"], J["lkn"], J["lan"]) + ang(J["rhip"], J["rkn"], J["ran"])) / 2
     b = knee.argmin()

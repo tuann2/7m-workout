@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "character": "character/character_rigged.glb",
+  "handRollDegrees": 180,
+  "views": {
+    "floor": "side of the character, 35 degrees toward the head, slightly above; for floor work (head on the character's forward axis)",
+    "stand": "in front of the character, 35 degrees to its left, at mid height; for upright work"
+  },
+  "clips": [
+    {
+      "exercise": "push-up",
+      "motion": "scripts/motion_pushup.py",
+      "view": "floor",
+      "posterAt": 0.0,
+      "reference": "pushup.mp4"
+    },
+    {
+      "exercise": "mountain-climbers",
+      "motion": "scripts/motion_mountain_climbers.py",
+      "view": "floor",
+      "posterAt": 0.25,
+      "reference": "mountain-climbers.mp4"
+    },
+    {
+      "exercise": "squat",
+      "motion": "scripts/motion_squat.py",
+      "view": "stand",
+      "posterAt": 0.5,
+      "reference": "squat.mp4"
+    },
+    {
+      "exercise": "jumping-jacks",
+      "motion": "scripts/motion_jumping_jacks.py",
+      "view": "stand",
+      "posterAt": 0.25,
+      "reference": "jumping-jax.mp4"
+    },
+    {
+      "exercise": "plank",
+      "motion": "scripts/motion_plank.py",
+      "view": "floor",
+      "posterAt": 0.0,
+      "reference": "plank.mp4"
+    },
+    {
+      "exercise": "side-plank",
+      "motion": "scripts/motion_side_plank.py",
+      "view": "floor",
+      "posterAt": 0.0,
+      "mirror": true,
+      "reference": "side-plank.mp4"
+    }
+  ]
+}

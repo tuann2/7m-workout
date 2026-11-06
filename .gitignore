@@ -41,3 +41,4 @@ content/raw/
 
 # 3D content: generated clips and intermediates
 content/3d/out/
+__pycache__/

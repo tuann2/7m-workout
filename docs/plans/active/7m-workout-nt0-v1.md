@@ -291,9 +291,12 @@ Milestone chỉ đóng khi cả hai app cùng qua một bộ fixture và một c
   - [x] Chọn nhân vật chính thức (2026-11-06): dùng nhân vật dựng ở lần thử thứ ba, từ hai ảnh chủ repo tạo bằng Gemini. File đã gắn xương và hai ảnh nằm trong `content/3d/character/`.
   - Dựng quy trình render (3–4 ngày).
     - [x] Chuyển script spike vào `content/3d/scripts/`, bỏ đường dẫn cố định. Chạy lại từ repo ra đúng các file chuyển động như bản spike, khung hình render giống từng pixel.
-    - [ ] Cố định góc máy cho từng bài, ghi trong catalog.
-    - [ ] Điền trường `media` trong catalog và script chép clip vào hai app.
+    - [x] Cố định góc máy theo hướng nhân vật: `floor` cho bài trên sàn, `stand` cho bài đứng. Góc máy của từng bài ghi trong `content/3d/clips.json` chứ không ghi trong catalog, vì app không cần thông tin này.
+    - [x] `make_clips.py` render mọi bài trong `clips.json`, xuất clip, ảnh đại diện và bản lật ngang cho bài tập từng bên.
+    - [ ] Điền trường `media` trong catalog và script chép clip vào hai app (cùng script chép catalog ở M1).
   - Làm chuyển động và render khoảng 85 clip (1–2 tuần).
+    - Đã có bản nháp 6 bài, chờ chủ repo duyệt: 5 bài của workout gốc (bật nhảy dang tay chân, chống đẩy, squat, plank, plank nghiêng) và leo núi.
+    - Còn 7 bài của workout gốc: ngồi tựa tường, gập bụng, bước lên ghế, dip tay sau với ghế, chạy nâng cao gối, chùng chân, chống đẩy xoay người. Ngồi tựa tường, bước lên ghế và dip tay sau cần thêm tường hoặc ghế vào cảnh.
   - Xong khi: bài nào trong catalog cũng có clip đã duyệt và ghi đủ nguồn gốc.
 - [ ] **Giọng đọc (song song, 2–3 ngày).**
   - Nghe thử, chọn dịch vụ, tạo và kiểm tra file.

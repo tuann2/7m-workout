@@ -61,13 +61,11 @@ pts = samples[scene.frame_start]
 xs, ys, zs = [p.x for p in pts], [p.y for p in pts], [p.z for p in pts]
 center = Vector(((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, (max(zs) + min(zs)) / 2))
 span_x, span_y = max(xs) - min(xs), max(ys) - min(ys)
-long_axis = Vector((1, 0, 0)) if span_x >= span_y else Vector((0, 1, 0))
-# Head end: the end of the long axis whose points sit higher.
-proj = [(p - center).dot(long_axis) for p in pts]
-pos_hi = max((p.z for p, d in zip(pts, proj) if d > 0), default=0)
-neg_hi = max((p.z for p, d in zip(pts, proj) if d < 0), default=0)
-head_dir = long_axis if pos_hi > neg_hi else -long_axis
-side = Vector((-head_dir.y, head_dir.x, 0))
+# Fixed directions, so every clip of a kind is filmed the same way. After the glTF import
+# the retargeted character faces -Y with its left side toward +X. Floor motions put the
+# head on the character's forward axis, so the head end is -Y as well.
+head_dir = Vector((0, -1, 0))
+side = Vector((1, 0, 0))
 length = max(span_x, span_y, max(zs) - min(zs))
 
 # Per-frame gap report: lowest point of each end of the body above the floor.

@@ -12,6 +12,7 @@ authored as joint rotations, rendered in Blender. Product rules for the clips ar
 | `character/source/` | Front and back pictures the character was built from (made by the owner with Google Gemini) |
 | `character/character_rigged.glb` | The character: Pixal3D mesh, AssetFurnace Finish, SkinTokens rig (52 bones) |
 | `character/provenance.json` | Hashes, tools, versions, settings and licences for the character |
+| `clips.json` | One entry per exercise clip: motion script, camera view, poster frame, mirror, J&J reference file |
 | `scripts/` | Character build, motion, render and measurement scripts |
 | `out/` | Generated files (git-ignored) |
 
@@ -27,22 +28,36 @@ authored as joint rotations, rendered in Blender. Product rules for the clips ar
 Set `ASSETFURNACE_DIR` and `MEDIAPIPE_POSE_MODEL` if the tools live elsewhere. AssetFurnace
 sends a daily usage ping unless `DO_NOT_TRACK=1` is set; `build_character.sh` sets it.
 
-## Make a clip
+## Make the clips
 
 Run from `content/3d/` with AssetFurnace's Python (`PY=~/tools/image-to-3dlab/.venv/bin/python`):
 
 ```bash
-$PY scripts/make_soma_tpose.py out/soma_tpose.npy            # once
-$PY scripts/motion_pushup.py out/soma_tpose.npy out/push-up.npz
-scripts/retarget_render.sh character/character_rigged.glb out/push-up.npz out/push-up
-# upright exercises: add --stand for the front camera
-scripts/retarget_render.sh character/character_rigged.glb out/squat.npz out/squat --stand
+$PY scripts/make_clips.py                 # every clip in clips.json
+$PY scripts/make_clips.py plank squat     # some of them
 ```
 
-`out/<name>/clip.mp4` is 960x540, 30 fps, H.264, no audio; `contact_sheet.png` shows eight
-frames. Each motion script prints checks (hand and foot drift, lowest joint above the
-floor); a planted hand or foot should drift under a few millimetres and no joint should
-go below the floor.
+For each clip it runs the motion script, retargets, renders and writes
+`out/clips/<id>.mp4` (960x540, 30 fps, H.264, no audio) and `out/clips/<id>.jpg` (poster).
+Clips marked `"mirror": true` (one-sided exercises) also get `<id>-mirror.mp4/.jpg`, the
+same clip flipped left-right, for the other side. Work files and an eight-frame contact
+sheet stay in `out/work/<id>/`.
+
+Each motion script prints checks: planted hands and feet should drift under a few
+millimetres and no joint should go below the floor.
+
+Views (fixed, so every clip of a kind is filmed the same way):
+- `floor`: from the character's left side, 35 degrees toward the head, slightly above.
+  Floor motions put the head on the character's forward axis (+Z).
+- `stand`: from the front, 35 degrees to the character's left, at mid height.
+
+One clip by hand:
+
+```bash
+$PY scripts/make_soma_tpose.py out/soma_tpose.npy
+$PY scripts/motion_pushup.py out/soma_tpose.npy out/push-up.npz
+scripts/retarget_render.sh character/character_rigged.glb out/push-up.npz out/push-up [--stand]
+```
 
 ## Motion
 
@@ -56,9 +71,14 @@ the hips track, and a standing T-pose as frame 0. Y is up, +X is the character's
 | `motion_pushup.py` | Push-Up | One rep per 3.1 s loop; hands 1.5 shoulder widths, elbows about 60 degrees from the torso, chest near the floor |
 | `motion_mountain_climbers.py` | Mountain Climbers | Running style, legs half a cycle apart, hips level with the shoulders, 0.43 s per leg switch |
 | `motion_squat.py` | Squat | Stand, down, hold, up, stand in 4.3 s; arms reach forward, torso leans about 45 degrees |
+| `motion_jumping_jacks.py` | Jumping Jacks | Two cycles in 1.93 s; feet 0.7 to 2.9 hip widths, arms to about 165 degrees with bent elbows, small hop |
+| `motion_plank.py` | Plank | Forearm plank held for a 4 s loop, slow breath in the mid back (forearms do not move) |
+| `motion_side_plank.py` | Side Plank | Right forearm, body raised 15 degrees, top hand on the hip; the other side is the mirrored clip |
 
-Settings are environment variables at the top of each script. Planted hands and feet are
-solved with two-bone IK and checked every frame.
+Settings are environment variables at the top of each script. New scripts use the helpers
+in `soma.py` (rotations, forward kinematics, two-bone IK for arms and legs, saving, and
+the checks); the first three predate it. Planted hands and feet are solved with IK and
+checked every frame.
 
 Motion from a self-recorded video: `extract_pose.py` (MediaPipe venv) writes per-frame
 landmarks, `mp_to_soma.py` turns them into a motion (`--anchor hands` for floor work,
@@ -71,14 +91,17 @@ The J&J videos are a technique reference only (decision 0003): measure, then tun
 keyframes. Nothing from the XAPK enters the repository. Extract the XAPK outside the
 repository, run `extract_pose.py` on the J&J clip, then compare:
 
+`form_metrics.py` knows `pushup`, `climber`, `squat`, `plank`, `side-plank` and `jacks`.
+
 ```bash
 $PY scripts/form_metrics.py pushup mp  /path/outside/repo/pushup_pose.npz
 $PY scripts/form_metrics.py pushup soma out/push-up.npz out/soma_tpose.npy
 $PY scripts/compare_rows.py out/compare_pushup.png 6 "J&J=/path/outside/repo/pushup.mp4" "3D=out/push-up/clip.mp4"
 ```
 
-`form_metrics.py` prints only summary numbers (tempo, joint-angle extremes, ratios). The
-J&J push-up is filmed from the side, so its depth-dependent numbers are approximate.
+`form_metrics.py` prints only summary numbers (tempo, joint-angle extremes, ratios).
+MediaPipe's 3D points are centred on the hips, so hip height and hop height read zero for
+a J&J clip, and clips filmed from the side give approximate depth-dependent numbers.
 
 ## Rebuilding the character
 
