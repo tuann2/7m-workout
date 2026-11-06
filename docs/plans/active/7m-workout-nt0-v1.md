@@ -295,6 +295,7 @@ Milestone chỉ đóng khi cả hai app cùng qua một bộ fixture và một c
     - [ ] Điền trường `media` trong catalog và script chép clip vào hai app (cùng script chép catalog ở M1).
   - Làm chuyển động và render khoảng 85 clip (1–2 tuần).
     - Đã có bản nháp 6 bài, chờ chủ repo duyệt: 5 bài của workout gốc (bật nhảy dang tay chân, chống đẩy, squat, plank, plank nghiêng) và leo núi.
+    - 2026-11-06: cả 6 bài đã qua ba bước review đầu của quyết định 0006. Kết quả ghi trong trường `review` của `content/3d/clips.json`. Squat được chỉnh lại nhịp và jumping jacks được co khuỷu khi hạ tay để khớp J&J. Còn chờ chủ repo duyệt.
     - Còn 7 bài của workout gốc: ngồi tựa tường, gập bụng, bước lên ghế, dip tay sau với ghế, chạy nâng cao gối, chùng chân, chống đẩy xoay người. Ngồi tựa tường, bước lên ghế và dip tay sau cần thêm tường hoặc ghế vào cảnh.
   - Xong khi: bài nào trong catalog cũng có clip đã duyệt và ghi đủ nguồn gốc.
 - [ ] **Giọng đọc (song song, 2–3 ngày).**

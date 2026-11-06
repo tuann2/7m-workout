@@ -4,7 +4,8 @@ and shoes.
     blender -b -P render_closeup.py -- ANIM.glb OUT.png FRAME [FRAME ...]
 
 One row per frame: left hand, right hand, left foot, right foot (400x400 each). The
-camera sits in front of and above each part, looking at it.
+camera sits on the outer side of each part, a little in front and above, and clips away
+whatever lies between it and the part (the body would hide the feet in floor work).
 """
 
 import math
@@ -64,8 +65,13 @@ for f in FRAMES:
         pb = arm.matrix_world @ arm.pose.bones[inv[b]].head
         aim = (pa + pb) / 2
         size = max((pb - pa).length * 3.0, 0.12)
-        loc = aim + Vector((0.35, -1.0, 0.6)).normalized() * size * 3.2
+        # Look from the outer side of the limb (the character's left is +X after import),
+        # a little from the front and above, and clip away anything nearer than the part.
+        side = 1.0 if a.startswith("Left") else -1.0
+        dist = size * 3.2
+        loc = aim + Vector((side, -0.45, 0.55)).normalized() * dist
         cam.location = loc
+        cam.data.clip_start = max(dist - size * 1.3, 0.01)
         cam.rotation_euler = (aim - loc).to_track_quat("-Z", "Y").to_euler()
         path = os.path.join(tmp, f"f{f}_{a}.png")
         scene.render.filepath = path

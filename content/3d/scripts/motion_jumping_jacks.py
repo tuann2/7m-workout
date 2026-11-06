@@ -1,7 +1,7 @@
 """Jumping jacks, two cycles per loop.
 
 Targets measured from the reference: about one cycle per second; arms from about 45
-degrees at the sides to about 160 degrees overhead with the elbows a little bent; feet
+degrees at the sides to about 160 degrees overhead, the elbows bent about 40 degrees at the sides and 55 overhead; feet
 from together (about 0.65 hip widths) to wide (about 3 hip widths), wide half the time;
 a small hop on each change.
 
@@ -26,9 +26,10 @@ def env(name, default):
 
 CYCLE = int(env("CYCLE", 29))                 # frames per cycle (~0.97 s)
 CYCLES = int(env("CYCLES", 2))
-ARM_DOWN = np.radians(env("ARM_DOWN", 30))    # arm from hanging, at the bottom
+ARM_DOWN = np.radians(env("ARM_DOWN", 20))    # arm from hanging, at the bottom
 ARM_UP = np.radians(env("ARM_UP", 130))       # arm from hanging, at the top
 ELBOW_UP = np.radians(env("ELBOW_UP", 58))    # elbow bend at the top (forearm toward the head)
+ELBOW_DOWN = np.radians(env("ELBOW_DOWN", 38))  # elbow bend at the bottom (hands out to the sides)
 FEET_IN = env("FEET_IN", 0.7)                 # ankle width / hip width, feet together
 FEET_OUT = env("FEET_OUT", 2.9)               # ankle width / hip width, feet apart
 HOP = env("HOP", 0.05)                        # hop height (SOMA metres)
@@ -55,7 +56,7 @@ def pose(k, flying):
     knee = np.radians(12) * (1 - flying)          # soft knees when landed
     point = np.radians(25) * flying               # toes point a little in the air
     arm = ARM_DOWN + (ARM_UP - ARM_DOWN) * k
-    elbow = np.radians(10) + (ELBOW_UP - np.radians(10)) * k
+    elbow = ELBOW_DOWN + (ELBOW_UP - ELBOW_DOWN) * k
     for side, sgn in (("Left", 1.0), ("Right", -1.0)):
         soma.setr(G, f"{side}Leg", rz(sgn * abd) @ rx(-knee / 2))
         soma.setr(G, f"{side}Shin", rz(sgn * abd) @ rx(knee / 2))

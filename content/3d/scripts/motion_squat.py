@@ -35,7 +35,7 @@ LEAN = np.radians(env("LEAN", 47))               # torso from vertical at the bo
 ARM_DROP = np.radians(env("ARM_DROP", 12))       # arms below horizontal at the bottom
 ABD = np.radians(env("ABD", 3.8))                # legs out, for a stance ~1.5 hip widths
 TOE_OUT = np.radians(env("TOE_OUT", 10))
-TIMES = [int(v) for v in os.environ.get("TIMES", "18,27,39,27,18").split(",")]  # stand,down,hold,up,stand
+TIMES = [int(v) for v in os.environ.get("TIMES", "6,44,36,38,5").split(",")]  # stand,down,hold,up,stand
 TOE_Y = 0.03
 
 

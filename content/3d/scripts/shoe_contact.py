@@ -4,7 +4,8 @@ lowest toe point above the clip's floor, per sampled frame.
     blender -b -P shoe_contact.py -- ANIM.glb FRAME [FRAME ...]
 
 A flat, planted shoe has heel and toe both within a few millimetres of the floor. The
-floor is the lowest mesh point over the frames given (as in render_clip.py).
+floor is the lowest mesh point over the clip (as in render_clip.py). 'low' is the shoe's
+lowest point: a shoe on its toes has toe and low near 0 and the heel up.
 """
 
 import os
@@ -45,9 +46,14 @@ for v in mesh.data.vertices:
             side_of[v.index] = lr
 idx = {lr: np.array([i for i, s in side_of.items() if s == lr]) for lr in ("Left", "Right")}
 
-pts_by_frame = {}
-for f in FRAMES:
-    scene.frame_set(f)
+inv = {}
+for b, s_ in mapping.items():
+    inv.setdefault(s_, b)
+act = arm.animation_data.action
+LAST = int(act.frame_range[1])
+
+
+def mesh_points():
     dg = bpy.context.evaluated_depsgraph_get()
     ev = mesh.evaluated_get(dg)
     me = ev.to_mesh()
@@ -55,21 +61,40 @@ for f in FRAMES:
     me.vertices.foreach_get("co", co)
     co = co.reshape(-1, 3) @ np.array(ev.matrix_world.to_3x3()).T + np.array(ev.matrix_world.translation)
     ev.to_mesh_clear()
-    pts_by_frame[f] = co
-floor = min(co[:, 2].min() for co in pts_by_frame.values())
-for f, co in pts_by_frame.items():
+    return co
+
+
+# The floor is the lowest mesh point over the rendered frames (2..last, every 2nd), as in
+# render_clip.py; frame 1 is the T-pose.
+floor = np.inf
+for f in range(2, LAST + 1, 2):
+    scene.frame_set(f)
+    floor = min(floor, mesh_points()[:, 2].min())
+
+# Label heel and toe vertices once, on frame 1 (the standing T-pose, feet flat), along the
+# shoe's long axis on the floor plane. The labels follow the skinned vertices, so they stay
+# right when the foot later stands on its toes.
+scene.frame_set(1)
+co = mesh_points()
+part = {}
+for lr in ("Left", "Right"):
+    p = co[idx[lr]]
+    flat = p[:, :2] - p[:, :2].mean(0)
+    axis = np.linalg.svd(flat, full_matrices=False)[2][0]
+    s = flat @ axis
+    hi = p[:, 2] > np.percentile(p[:, 2], 80)  # the ankle end of the shoe is the heel end
+    if s[hi].mean() > 0:
+        s = -s
+    part[lr] = (idx[lr][s < np.percentile(s, 20)], idx[lr][s > np.percentile(s, 80)])
+
+for f in FRAMES:
+    scene.frame_set(f)
+    co = mesh_points()
     row = []
     for lr in ("Left", "Right"):
-        p = co[idx[lr]]
-        # Heel/toe split along the shoe's own long axis, projected on the floor plane.
-        flat = p[:, :2] - p[:, :2].mean(0)
-        axis = np.linalg.svd(flat, full_matrices=False)[2][0]
-        s = flat @ axis
-        # The toe end is the one farther from the ankle (higher points are the ankle).
-        hi = p[:, 2] > np.percentile(p[:, 2], 80)
-        if s[hi].mean() > 0:
-            s = -s
-        heel = p[s < np.percentile(s, 20), 2].min() - floor
-        toe = p[s > np.percentile(s, 80), 2].min() - floor
-        row.append(f"{lr} heel {heel * 1000:5.1f} mm toe {toe * 1000:5.1f} mm")
+        heel_i, toe_i = part[lr]
+        heel = co[heel_i, 2].min() - floor
+        toe = co[toe_i, 2].min() - floor
+        low = co[idx[lr], 2].min() - floor
+        row.append(f"{lr} heel {heel * 1000:5.1f} toe {toe * 1000:5.1f} low {low * 1000:5.1f} mm")
     print(f"frame {f:3d}: " + " | ".join(row))
