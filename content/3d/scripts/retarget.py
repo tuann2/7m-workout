@@ -15,7 +15,8 @@ three changes to its rest alignment, which only swings each limb bone to point l
 
 After keyframing, ground() moves the body up or down so the contacts the motion puts on
 the floor touch it, and level_contacts() tips the body about the lowest contact when feet
-and hands or forearms should both touch (the limbs are not SOMA's length).
+and hands or forearms should both touch, or both feet with nothing else (the limbs are not
+SOMA's length, so one end hovered otherwise).
 """
 
 import argparse
@@ -163,6 +164,8 @@ def level_contacts(scene, arm, mesh, contacts, floor_z, intended, scale, root):
         touching = [k for k, v in intended[t].items() if v < TOUCH and len(contacts[k])]
         feet = [k for k in touching if k.endswith("Shoe")]
         hands = [k for k in touching if not k.endswith("Shoe")]
+        if not hands and len(feet) == 2:
+            feet, hands = feet[:1], feet[1:]   # both shoes down (a lunge): level one against the other
         if not feet or not hands:
             continue
         scene.frame_set(t + 1)

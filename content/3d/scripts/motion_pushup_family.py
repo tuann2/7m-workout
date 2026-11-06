@@ -91,9 +91,9 @@ def body_pose(alpha, p):
             # spiderman knee goes out to the elbow above the floor, the grasshopper knee
             # under the body toward the other elbow, foot trailing out.
             if C["knee_side"]:
-                th1, sh1 = (sgn * 0.78, 0.14, 0.62), (sgn * 0.15, 0.30, -0.95)
+                th1, sh1 = (sgn * 0.78, 0.24, 0.62), (sgn * 0.15, 0.36, -0.95)
             else:
-                th1, sh1 = (-sgn * 0.42, 0.12, 0.90), (-sgn * 0.85, 0.32, -0.42)
+                th1, sh1 = (-sgn * 0.42, 0.22, 0.90), (-sgn * 0.85, 0.36, -0.42)
             th0 = R @ unit(N[I[f"{side}Shin"]] - N[I[f"{side}Leg"]])
             sh0 = R @ unit(N[I[f"{side}Foot"]] - N[I[f"{side}Shin"]])
             th = unit((1 - a) * th0 + a * unit(np.array(th1)))

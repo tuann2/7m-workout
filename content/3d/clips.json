@@ -487,9 +487,9 @@
       "view": "floor",
       "camera": [
         "--floor-yaw",
-        "-65",
+        "0",
         "--floor-elev",
-        "30"
+        "20"
       ],
       "posterAt": 0.3,
       "reference": "windscreen-wipers.mp4",
@@ -992,7 +992,7 @@
             "RightHand"
           ],
           "place": "under",
-          "shift": -0.14
+          "shift": -0.3
         }
       ]
     },

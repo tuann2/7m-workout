@@ -66,7 +66,7 @@ def pose_points(kind, foot_pitch):
         hip = circles(hand, 0.97 * A + TORSO, a2, 0.985 * L_LEG, upper=True)
         sh = hip + (hand - hip) * TORSO / np.linalg.norm(hand - hip)
     elif kind == "swoop":
-        sh = np.array([HANDS_Z - 0.20, 0.33])
+        sh = np.array([HANDS_Z - 0.20, 0.40])
         hip = circles(sh, TORSO, a2, 0.985 * L_LEG, upper=True)
     elif kind == "plank":
         sh = hand + np.array([-0.04, 0.97 * A])

@@ -117,7 +117,7 @@ def build(p, arms=True):
             elif V == "windscreen-wipers":
                 legs(G, R, side, D(88), D(3), abd=D(-3), ankle=D(15))
         if V == "one-leg-bridge":
-            sh = np.array([0.0, 0.10, 0.42])
+            sh = np.array([0.0, 0.14, 0.42])
             hips = place(G, ("LeftArm", "RightArm"), sh)
         else:
             hips = np.array([0.0, 0.10, 0.0])
