@@ -37,8 +37,12 @@ $PY scripts/make_clips.py                 # every clip in clips.json
 $PY scripts/make_clips.py plank squat     # some of them
 ```
 
-For each clip it runs the motion script, retargets, renders and writes
-`out/clips/<id>.mp4` (960x540, 30 fps, H.264, no audio) and `out/clips/<id>.jpg` (poster).
+For each clip it runs the motion script, retargets (`retarget.py`), renders with Cycles
+and writes `out/clips/<id>.mp4` and `out/clips/<id>.jpg` (poster). Format, from
+[decision 0006](../../docs/decisions/0006-exercise-clip-format-and-review.md): portrait
+540x960, 30 fps, H.264, no audio, one flat background colour (`#E3E4E6`, `BG_COLOR`) with
+only the character and its contact shadow (the floor is a shadow catcher), light level
+matched to the source photo. A clip takes about one second per frame on an M4 Pro.
 Clips marked `"mirror": true` (one-sided exercises) also get `<id>-mirror.mp4/.jpg`, the
 same clip flipped left-right, for the other side. Work files and an eight-frame contact
 sheet stay in `out/work/<id>/`.
@@ -46,10 +50,39 @@ sheet stay in `out/work/<id>/`.
 Each motion script prints checks: planted hands and feet should drift under a few
 millimetres and no joint should go below the floor.
 
-Views (fixed, so every clip of a kind is filmed the same way):
-- `floor`: from the character's left side, 35 degrees toward the head, slightly above.
-  Floor motions put the head on the character's forward axis (+Z).
-- `stand`: from the front, 35 degrees to the character's left, at mid height.
+Views (fixed, so every clip of a kind is filmed the same way; the distance is fitted so
+the whole movement stays in the frame):
+- `floor`: from the character's left, 55 degrees toward the head, 28 degrees up. Floor
+  motions put the head on the character's forward axis (+Z).
+- `stand`: from the front, 35 degrees toward the character's left, 8 degrees up.
+
+## Retargeting
+
+`retarget.py` uses AssetFurnace's bone mapping and frame maths, and changes its rest
+alignment, which only swings each limb bone to point like SOMA's:
+- Arm roll: SOMA's T-pose has the palms down, this character was built with them forward.
+  The roll measured by `rest_offsets.py` (about +78 and -61 degrees) turns the whole arm,
+  so the wrist does not twist (a hand-only roll pinched the wrists thin).
+- Feet keep the character's own flat rest, and each sole is then levelled on the
+  standing frame (ankle skin follows the shin too).
+- Grounding: every frame, contacts the motion puts on the floor (shoes, hands) are made
+  to touch it; frames without contact (a hop) follow their neighbours.
+- Arm clearance (meant for preset moves) is off.
+
+## Review
+
+Every clip is reviewed before it is accepted
+([decision 0006](../../docs/decisions/0006-exercise-clip-format-and-review.md)):
+
+```bash
+$PY scripts/review_clip.py                # every clip with a render
+$PY scripts/review_clip.py push-up
+```
+
+It writes `out/review/<id>/report.md` with the J&J comparison (`compare.png`),
+measurements of both (`metrics.txt`), hand and foot close-ups (`closeup.png`, from
+`render_closeup.py`) and shoe contact (`contact.txt`, from `shoe_contact.py`), plus the
+checks to tick. Record the result in the clip's `review` entry in `clips.json`.
 
 One clip by hand:
 
@@ -57,6 +90,7 @@ One clip by hand:
 $PY scripts/make_soma_tpose.py out/soma_tpose.npy
 $PY scripts/motion_pushup.py out/soma_tpose.npy out/push-up.npz
 scripts/retarget_render.sh character/character_rigged.glb out/push-up.npz out/push-up [--stand]
+# retarget only: <SkinTokens venv python> scripts/retarget.py character/character_rigged.glb out/push-up.npz out/push-up.glb
 ```
 
 ## Motion
@@ -111,5 +145,6 @@ scripts/build_character.sh character/source/front.png character/source/back.png 
 
 About 7 minutes on an M4 Pro (24 GB). The silhouette check should report an overlap of
 about 0.85 or more. Rigging is not bit-for-bit repeatable, so a rebuilt character needs a
-new review and a new hand-roll check (`--roll`) before it replaces the committed one.
+new review (decision 0006) before it replaces the committed one. `rest_offsets.py` prints
+the new character's arm roll and foot tilt; `retarget.py` uses them automatically.
 Picture requirements are in the plan's "Minh hoạ" section.

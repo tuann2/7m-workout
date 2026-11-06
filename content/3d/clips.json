@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "character": "character/character_rigged.glb",
-  "handRollDegrees": 180,
+  "handRollDegrees": 0,
   "views": {
-    "floor": "side of the character, 35 degrees toward the head, slightly above; for floor work (head on the character's forward axis)",
-    "stand": "in front of the character, 35 degrees to its left, at mid height; for upright work"
+    "floor": "from the character's left, 55 degrees toward the head, 28 degrees up; for floor work (head on the character's forward axis)",
+    "stand": "from the front, 35 degrees toward the character's left, 8 degrees up; for upright work"
   },
   "clips": [
     {
@@ -12,35 +12,40 @@
       "motion": "scripts/motion_pushup.py",
       "view": "floor",
       "posterAt": 0.0,
-      "reference": "pushup.mp4"
+      "reference": "pushup.mp4",
+      "metrics": "pushup"
     },
     {
       "exercise": "mountain-climbers",
       "motion": "scripts/motion_mountain_climbers.py",
       "view": "floor",
       "posterAt": 0.25,
-      "reference": "mountain-climbers.mp4"
+      "reference": "mountain-climbers.mp4",
+      "metrics": "climber"
     },
     {
       "exercise": "squat",
       "motion": "scripts/motion_squat.py",
       "view": "stand",
       "posterAt": 0.5,
-      "reference": "squat.mp4"
+      "reference": "squat.mp4",
+      "metrics": "squat"
     },
     {
       "exercise": "jumping-jacks",
       "motion": "scripts/motion_jumping_jacks.py",
       "view": "stand",
       "posterAt": 0.25,
-      "reference": "jumping-jax.mp4"
+      "reference": "jumping-jax.mp4",
+      "metrics": "jacks"
     },
     {
       "exercise": "plank",
       "motion": "scripts/motion_plank.py",
       "view": "floor",
       "posterAt": 0.0,
-      "reference": "plank.mp4"
+      "reference": "plank.mp4",
+      "metrics": "plank"
     },
     {
       "exercise": "side-plank",
@@ -48,7 +53,14 @@
       "view": "floor",
       "posterAt": 0.0,
       "mirror": true,
-      "reference": "side-plank.mp4"
+      "reference": "side-plank.mp4",
+      "metrics": "side-plank"
     }
-  ]
+  ],
+  "format": {
+    "size": "540x960",
+    "fps": 30,
+    "background": "#E3E4E6",
+    "decision": "docs/decisions/0006-exercise-clip-format-and-review.md"
+  }
 }

@@ -178,13 +178,12 @@ Claude viết script Python điều khiển Blender, chạy nền bằng lệnh 
 
    Khung xương của SkinTokens không theo tên xương của Mixamo, nên hoạt hoạ Mixamo không còn dùng trực tiếp được.
 3. **Render.**
-   - Cảnh và ánh sáng cố định. Góc máy cố định cho từng bài, ghi trong catalog.
+   - Cảnh và ánh sáng cố định. Góc máy cố định cho từng bài, ghi trong `content/3d/clips.json`.
    - Tư thế cuối trùng tư thế đầu để vòng lặp liền mạch.
-   - 960×540, 30 fps, H.264, không tiếng, khoảng 300 KB mỗi clip, kèm ảnh đại diện.
+   - Khung dọc 540×960, nền một màu, 30 fps, H.264, không tiếng, kèm ảnh đại diện ([0006](../../decisions/0006-exercise-clip-format-and-review.md)).
    - 17 bài tập từng bên có thêm bản đối xứng.
 4. **Kiểm tra.**
-   - Claude trích khung hình từ clip đã render để tự sửa tư thế.
-   - Chủ repo duyệt từng clip.
+   - Theo quyết định [0006](../../decisions/0006-exercise-clip-format-and-review.md): so với video J&J, soi cận cảnh tay chân, kiểm tra tự động, rồi chủ repo duyệt từng clip.
    - Bài mức khó nên có người có chuyên môn xem lại.
 5. **Lưu trữ.**
    - Script, keyframe và dữ liệu mocap tự quay nằm trong repo.
@@ -323,6 +322,7 @@ Milestone chỉ đóng khi cả hai app cùng qua một bộ fixture và một c
 - 2026-11-03: Spec trong `docs/product/` giữ thời gian nghỉ 5 giây của workout gốc như dữ liệu J&J (6:55), thay vì 10 giây. Điểm này nằm trong danh sách cần duyệt ở `docs/product/catalog.md`.
 - 2026-11-06: Nhân vật 3D dựng từ hai ảnh Gemini (trước và sau) bằng AssetFurnace với Pixal3D và SkinTokens, thay cho MPFB. Chủ repo chọn sau khi xem kết quả spike. App hiện chưa định làm thương mại. Ghi vào [0003](../../decisions/0003-content-sources-and-copyright.md).
 - 2026-11-06: Video bài tập của J&J chỉ dùng làm mẫu kỹ thuật. Được đo nhịp, độ sâu, góc khớp và vị trí tay chân để chỉnh keyframe của mình. Không dùng chuyển động trích từ video J&J: đã thử với chống đẩy, leo núi, squat và kết quả kém hơn keyframe, nên chủ repo bỏ hướng này. Ghi ở [0003](../../decisions/0003-content-sources-and-copyright.md).
+- 2026-11-06: Clip bài tập theo khung dọc 540×960, nền một màu không có đường sàn, và mỗi clip phải qua bước so với video J&J và soi cận cảnh tay chân trước khi chủ repo duyệt ([0006](../../decisions/0006-exercise-clip-format-and-review.md)).
 - 2026-11-06: Nhân vật chính thức là nhân vật dựng từ hai ảnh chủ repo tạo bằng Gemini. File nhân vật đã gắn xương, hai ảnh nguồn và file nguồn gốc được đưa vào repo ở `content/3d/character/`, để render lại được chỉ từ repo.
 
 Đang dùng mặc định, chưa được xác nhận rõ:

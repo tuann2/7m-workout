@@ -29,7 +29,13 @@
       "tool": "AssetFurnace v0.5.7 (github.com/Bingeljell/image-to-3dlab, Apache-2.0), Pixal3D via pixal3d.cpp c89126d",
       "weights": "raven38/pixal3d-q8_0-v1 (multi-view) with BiRefNet-lite background removal",
       "license": "Pixal3D code and flow weights MIT; bundled image encoder under the DINOv3 License (not redistributed here)",
-      "parameters": {"seed": 42, "res": 1024, "steps": 8, "gss": 10.0, "views": "front + back"}
+      "parameters": {
+        "seed": 42,
+        "res": 1024,
+        "steps": 8,
+        "gss": 10.0,
+        "views": "front + back"
+      }
     },
     {
       "step": "finish: Pixal3D clean-up to 50,000 faces, high detail, Pixel Match from both pictures",
@@ -43,7 +49,7 @@
     }
   ],
   "notes": [
-    "The pictures show palms facing forward, so retargeted hands need a 180 degree roll about the hand bone (scripts/twist_hands.py, the default in scripts/retarget_render.sh).",
+    "The pictures show palms facing forward; scripts/retarget.py measures the arm roll against SOMA's palms-down T-pose (about +78 and -61 degrees) and turns the whole arm by it.",
     "Credit the character as made with AI tools in the README and the about screen (decision 0003)."
   ]
 }
