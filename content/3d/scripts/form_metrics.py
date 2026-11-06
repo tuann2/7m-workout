@@ -248,3 +248,27 @@ elif kind == "pushrot":
     pr("share of time rotated (> 45 deg)", rot.mean(), "{:.2f}")
     low = elbow < (elbow.max() + elbow.min()) / 2
     pr("push-ups in clip", ((low[1:]) & (~low[:-1])).sum())
+elif kind == "generic":
+    # Any exercise: tempo from the strongest repeat in the motion, then joint-angle ranges.
+    rel = np.concatenate([J[k] - hp for k in NAMES if k not in ("lhip", "rhip")], axis=1)
+    rel = rel - rel.mean(0)
+    sig = rel @ np.linalg.svd(rel, full_matrices=False)[2][0]
+    ac = np.correlate(sig, sig, "full")[T - 1:]
+    ac = ac / ac[0]
+    lag = next((i for i in range(int(0.4 * fps), T - 2) if ac[i] >= ac[i - 1] and ac[i] >= ac[i + 1] and ac[i] > 0.3), T)
+    pr("seconds per cycle (strongest repeat)", lag / fps, "{:.2f}")
+
+    def rng(name, a):
+        pr(name + " min / max", f"{a.min():.0f} / {a.max():.0f}", "{}")
+    rng("l elbow", ang(J["lsh"], J["lel"], J["lwr"]))
+    rng("r elbow", ang(J["rsh"], J["rel"], J["rwr"]))
+    rng("l knee", ang(J["lhip"], J["lkn"], J["lan"]))
+    rng("r knee", ang(J["rhip"], J["rkn"], J["ran"]))
+    rng("l hip (torso-thigh)", ang(sh, J["lhip"], J["lkn"]))
+    rng("r hip (torso-thigh)", ang(sh, J["rhip"], J["rkn"]))
+    rng("l arm raise (hip-shoulder-wrist)", ang(J["lhip"], J["lsh"], J["lwr"]))
+    rng("r arm raise (hip-shoulder-wrist)", ang(J["rhip"], J["rsh"], J["rwr"]))
+    rng("torso above horizontal", incl(sh - hp))
+    rng("body line shoulder-hip-ankle", ang(sh, hp, an))
+    w = np.linalg.norm(J["lan"] - J["ran"], axis=1) / np.linalg.norm(J["lhip"] - J["rhip"], axis=1)
+    pr("ankle width / hip width min / max", f"{w.min():.2f} / {w.max():.2f}", "{}")

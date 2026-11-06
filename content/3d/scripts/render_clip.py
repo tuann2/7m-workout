@@ -82,6 +82,11 @@ for f in range(scene.frame_start, scene.frame_end + 1, 2):
     scene.frame_set(f)
     pts += world_verts()
 floor_z = min(p.z for p in pts)
+if act and (scene.frame_start, scene.frame_end) != (FIRST, last):
+    # Rendering part of the clip (a check still): the floor is still the whole clip's.
+    for f in range(FIRST, last + 1, 4):
+        scene.frame_set(f)
+        floor_z = min([floor_z] + [p.z for p in world_verts()])
 if "--props" in argv:
     # A wall or a chair placed where the body touches it (props.py); framed with the body.
     import json

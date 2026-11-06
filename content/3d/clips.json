@@ -5,7 +5,8 @@
   "views": {
     "floor": "from the character's left, 55 degrees toward the head, 28 degrees up; for floor work (head on the character's forward axis)",
     "side": "from the character's left, level with the body (5 degrees up); for holds whose body line matters, like the plank",
-    "stand": "from the front, 35 degrees toward the character's left, 8 degrees up; for upright work"
+    "stand": "from the front, 35 degrees toward the character's left, 8 degrees up; for upright work",
+    "stand-side": "from 70 degrees off the front toward the character's left, 8 degrees up; for upright work whose legs move front and back (lunges, step-ups, wall sit)"
   },
   "clips": [
     {
@@ -104,6 +105,976 @@
         "automatic": "passed",
         "ownerApproved": false
       }
+    },
+    {
+      "exercise": "wall-sit",
+      "motion": "scripts/motion_wall_sit.py",
+      "view": "stand-side",
+      "posterAt": 0.0,
+      "reference": "wall-sit.mp4",
+      "metrics": "wallsit",
+      "props": [
+        {
+          "type": "wall",
+          "frame": 30,
+          "touch": [
+            "Spine1",
+            "Spine2",
+            "Chest",
+            "Hips"
+          ]
+        }
+      ]
+    },
+    {
+      "exercise": "abdominal-crunch",
+      "motion": "scripts/motion_ab_crunch.py",
+      "view": "side",
+      "posterAt": 0.62,
+      "reference": "ab-crunch.mp4",
+      "metrics": "crunch"
+    },
+    {
+      "exercise": "high-knees",
+      "motion": "scripts/motion_high_knees.py",
+      "view": "stand-side",
+      "posterAt": 0.25,
+      "reference": "high-knees.mp4",
+      "metrics": "highknees"
+    },
+    {
+      "exercise": "lunge",
+      "motion": "scripts/motion_lunge.py",
+      "view": "stand-side",
+      "posterAt": 0.29,
+      "reference": "lunge.mp4",
+      "metrics": "lunge"
+    },
+    {
+      "exercise": "push-up-and-rotation",
+      "motion": "scripts/motion_pushup_rotation.py",
+      "view": "floor",
+      "posterAt": 0.36,
+      "reference": "pushup-and-rotation.mp4",
+      "metrics": "pushrot"
+    },
+    {
+      "exercise": "step-up",
+      "motion": "scripts/motion_step_up.py",
+      "view": "stand-side",
+      "posterAt": 0.14,
+      "reference": "step-up.mp4",
+      "metrics": "stepup",
+      "props": [
+        {
+          "type": "chair",
+          "frame": 78,
+          "touch": [
+            "LeftFoot",
+            "LeftToeBase",
+            "LeftToeEnd",
+            "RightFoot",
+            "RightToeBase",
+            "RightToeEnd"
+          ],
+          "place": "under"
+        }
+      ]
+    },
+    {
+      "exercise": "triceps-dip",
+      "motion": "scripts/motion_triceps_dip.py",
+      "view": "stand-side",
+      "posterAt": 0.6,
+      "reference": "triceps-dip.mp4",
+      "metrics": "dip",
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "LeftHand",
+            "RightHand"
+          ],
+          "place": "behind-edge"
+        }
+      ]
+    },
+    {
+      "exercise": "kneeling-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "kneeling"
+      ],
+      "view": "floor",
+      "posterAt": 0.45,
+      "reference": "kneeling-pushup.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "kneeling-staggered-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "kneeling-staggered"
+      ],
+      "view": "floor",
+      "posterAt": 0.2,
+      "reference": "kneeling-staggered-pushup.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "staggered-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "staggered"
+      ],
+      "view": "floor",
+      "posterAt": 0.2,
+      "reference": "staggered-push-up.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "diamond-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "diamond"
+      ],
+      "view": "floor",
+      "posterAt": 0.45,
+      "reference": "diamond-pushup.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "one-leg-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "one-leg"
+      ],
+      "view": "floor",
+      "posterAt": 0.45,
+      "reference": "one-leg-push-up.mp4",
+      "metrics": "generic",
+      "mirror": true
+    },
+    {
+      "exercise": "power-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "power"
+      ],
+      "view": "floor",
+      "posterAt": 0.95,
+      "reference": "power-pushup.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "spiderman-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "spiderman"
+      ],
+      "view": "floor",
+      "posterAt": 0.24,
+      "reference": "spiderman-push-up.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "grasshopper-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "grasshopper"
+      ],
+      "view": "floor",
+      "posterAt": 0.24,
+      "reference": "grasshopper.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "hindu-push-up",
+      "motion": "scripts/motion_hindu_pushup.py",
+      "view": "side",
+      "posterAt": 0.45,
+      "reference": "hindu-push-up.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "kneeling-plank",
+      "motion": "scripts/motion_plank.py",
+      "motionArgs": [
+        "kneeling"
+      ],
+      "view": "side",
+      "posterAt": 0.0,
+      "reference": "kneeling-plank.mp4",
+      "metrics": "plank"
+    },
+    {
+      "exercise": "full-side-plank",
+      "motion": "scripts/motion_side_plank_family.py",
+      "motionArgs": [
+        "full"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "25"
+      ],
+      "mirror": true,
+      "posterAt": 0.0,
+      "reference": "full-side-plank.mp4",
+      "metrics": "side-plank"
+    },
+    {
+      "exercise": "kneeling-side-plank",
+      "motion": "scripts/motion_side_plank_family.py",
+      "motionArgs": [
+        "kneeling"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "25"
+      ],
+      "mirror": true,
+      "posterAt": 0.0,
+      "reference": "kneeling-side-plank.mp4",
+      "metrics": "side-plank"
+    },
+    {
+      "exercise": "side-plank-crunch",
+      "motion": "scripts/motion_side_plank_family.py",
+      "motionArgs": [
+        "crunch"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "25"
+      ],
+      "mirror": true,
+      "posterAt": 0.5,
+      "reference": "side-plank-crunch.mp4",
+      "metrics": "side-plank"
+    },
+    {
+      "exercise": "bird-dog",
+      "motion": "scripts/motion_bird_dog.py",
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.3,
+      "reference": "bird-dog.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "advanced-bird-dog",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "advanced-bird-dog"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.3,
+      "reference": "advanced-bird-dog.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "bird-dog-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "motionArgs": [
+        "bird-dog-pushup"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.4,
+      "reference": "bird-dog-pushup.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "superman",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "superman"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.45,
+      "reference": "superman.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "swimmer",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "swimmer"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.3,
+      "reference": "swimmer.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "bicycle-crunch",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "bicycle-crunch"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.0,
+      "reference": "bicycle-crunch.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "scissor-kicks",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "scissor-kicks"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.0,
+      "reference": "scissor-kicks.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "windscreen-wipers",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "windscreen-wipers"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "-65",
+        "--floor-elev",
+        "30"
+      ],
+      "posterAt": 0.3,
+      "reference": "windscreen-wipers.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "reverse-crunch-and-hug",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "reverse-crunch-hug"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.55,
+      "reference": "reverse-crunch-and-hug.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "v-sit-twist",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "v-sit-twist"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "-65",
+        "--floor-elev",
+        "30"
+      ],
+      "posterAt": 0.0,
+      "reference": "v-sit-twist.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "one-leg-bridge",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "one-leg-bridge"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.55,
+      "reference": "one-leg-bridge.mp4",
+      "metrics": "generic",
+      "mirror": true
+    },
+    {
+      "exercise": "reverse-plank",
+      "motion": "scripts/motion_floor_family.py",
+      "motionArgs": [
+        "reverse-plank"
+      ],
+      "view": "floor",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "posterAt": 0.0,
+      "reference": "reverse-plank.mp4",
+      "metrics": "generic"
+    },
+    {
+      "exercise": "one-leg-squat",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.5,
+      "reference": "one-leg-squat.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "one-leg-squat"
+      ],
+      "mirror": true
+    },
+    {
+      "exercise": "one-leg-squat-touch",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.55,
+      "reference": "one-leg-squat-touch.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "one-leg-squat-touch"
+      ],
+      "mirror": true
+    },
+    {
+      "exercise": "one-leg-power-squat",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.0,
+      "reference": "one-leg-power-squat.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "one-leg-power-squat"
+      ],
+      "mirror": true
+    },
+    {
+      "exercise": "one-leg-squat-hops",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.0,
+      "reference": "one-leg-squat-hops.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "one-leg-squat-hops"
+      ],
+      "mirror": true
+    },
+    {
+      "exercise": "one-leg-deadlift",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.45,
+      "reference": "one-leg-deadlift.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "one-leg-deadlift"
+      ],
+      "mirror": true
+    },
+    {
+      "exercise": "side-lunge",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.5,
+      "reference": "side-lunge.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "side-lunge"
+      ],
+      "mirror": true
+    },
+    {
+      "exercise": "reverse-lunge",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.2,
+      "reference": "reverse-lunge.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "reverse-lunge"
+      ]
+    },
+    {
+      "exercise": "reverse-lunge-and-knee-lift",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.2,
+      "reference": "reverse-lunge-and-knee-lift.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "reverse-lunge-knee-lift"
+      ]
+    },
+    {
+      "exercise": "lunge-and-rotation",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.22,
+      "reference": "lunge-and-rotation.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "lunge-rotation"
+      ]
+    },
+    {
+      "exercise": "lunge-touch-and-kick",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.5,
+      "reference": "lunge-touch-and-kick.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "lunge-touch-kick"
+      ],
+      "mirror": true
+    },
+    {
+      "exercise": "plyo-split-squat",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.0,
+      "reference": "plyo-split-squat.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "plyo-split-squat"
+      ]
+    },
+    {
+      "exercise": "power-squat",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.4,
+      "reference": "power-squat.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "power-squat"
+      ]
+    },
+    {
+      "exercise": "chair-split-squat",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.55,
+      "reference": "chair-split-squat.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "chair-split-squat"
+      ],
+      "mirror": true,
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "RightFoot",
+            "RightToeBase",
+            "RightToeEnd"
+          ],
+          "place": "under",
+          "backrest": "near"
+        }
+      ]
+    },
+    {
+      "exercise": "chair-assist-squat",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.6,
+      "reference": "chair-assist-squat.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "chair-assist-squat"
+      ],
+      "props": [
+        {
+          "type": "chair",
+          "frame": 84,
+          "touch": [
+            "Hips"
+          ],
+          "place": "behind-edge"
+        }
+      ]
+    },
+    {
+      "exercise": "chair-assist-split-squat",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.55,
+      "reference": "chair-assist-split-squat.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "chair-assist-split-squat"
+      ],
+      "mirror": true,
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "RightHand"
+          ],
+          "place": "rail"
+        }
+      ]
+    },
+    {
+      "exercise": "march-in-place",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.2,
+      "reference": "march-in-place.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "march-in-place"
+      ]
+    },
+    {
+      "exercise": "jump-rope-skip",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.25,
+      "reference": "jump-rope-skip.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "jump-rope-skip"
+      ]
+    },
+    {
+      "exercise": "stand-and-box",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.4,
+      "reference": "stand-and-box.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "stand-and-box"
+      ]
+    },
+    {
+      "exercise": "1-2-box-and-kick",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.65,
+      "reference": "one-two-box-and-kick.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "1-2-box-and-kick"
+      ]
+    },
+    {
+      "exercise": "squat-and-box",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.35,
+      "reference": "squat-and-box.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "squat-and-box"
+      ]
+    },
+    {
+      "exercise": "skater",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.0,
+      "reference": "skater.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "skater"
+      ]
+    },
+    {
+      "exercise": "side-to-side-hop",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.0,
+      "reference": "side-side-hop.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "side-to-side-hop"
+      ]
+    },
+    {
+      "exercise": "side-to-side-shuffle",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.0,
+      "reference": "side-to-side-shuffle.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "side-to-side-shuffle"
+      ]
+    },
+    {
+      "exercise": "drop-and-touch",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.35,
+      "reference": "drop-and-touch.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "drop-and-touch"
+      ]
+    },
+    {
+      "exercise": "lateral-drop-and-touch",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand",
+      "posterAt": 0.25,
+      "reference": "lateral-drop-and-touch.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "lateral-drop-and-touch"
+      ]
+    },
+    {
+      "exercise": "burpees",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.35,
+      "reference": "burpees.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "burpees"
+      ]
+    },
+    {
+      "exercise": "squat-thrusts",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "floor",
+      "posterAt": 0.0,
+      "reference": "squat-thrust.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "squat-thrusts"
+      ],
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ]
+    },
+    {
+      "exercise": "long-jumps",
+      "motion": "scripts/motion_legs_family.py",
+      "view": "stand-side",
+      "posterAt": 0.3,
+      "reference": "long-jump.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "long-jumps"
+      ]
+    },
+    {
+      "exercise": "one-leg-wall-sit",
+      "motion": "scripts/motion_wall_sit.py",
+      "view": "stand-side",
+      "posterAt": 0.0,
+      "reference": "one-leg-wall-sit.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "one-leg"
+      ],
+      "mirror": true,
+      "props": [
+        {
+          "type": "wall",
+          "frame": 30,
+          "touch": [
+            "Spine1",
+            "Spine2",
+            "Chest",
+            "Hips"
+          ]
+        }
+      ]
+    },
+    {
+      "exercise": "one-leg-triceps-dip",
+      "motion": "scripts/motion_triceps_dip.py",
+      "view": "stand-side",
+      "posterAt": 0.6,
+      "reference": "one-leg-triceps-dip.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "one-leg"
+      ],
+      "mirror": true,
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "LeftHand",
+            "RightHand"
+          ],
+          "place": "behind-edge"
+        }
+      ]
+    },
+    {
+      "exercise": "chair-assist-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "view": "floor",
+      "posterAt": 0.45,
+      "reference": "chair-assist-pushup.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "chair-assist"
+      ],
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "LeftHand",
+            "RightHand"
+          ],
+          "place": "under",
+          "shift": -0.14
+        }
+      ]
+    },
+    {
+      "exercise": "chair-decline-push-up",
+      "motion": "scripts/motion_pushup_family.py",
+      "view": "floor",
+      "posterAt": 0.45,
+      "reference": "chair-decline-pushup.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "decline"
+      ],
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "LeftFoot",
+            "LeftToeBase",
+            "LeftToeEnd",
+            "RightFoot",
+            "RightToeBase",
+            "RightToeEnd"
+          ],
+          "place": "under",
+          "backrest": "near"
+        }
+      ]
+    },
+    {
+      "exercise": "chair-pike-push-up",
+      "motion": "scripts/motion_chair_pike.py",
+      "view": "floor",
+      "posterAt": 0.5,
+      "reference": "chair-pike-pushup.mp4",
+      "metrics": "generic",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ],
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "LeftFoot",
+            "LeftToeBase",
+            "LeftToeEnd",
+            "RightFoot",
+            "RightToeBase",
+            "RightToeEnd"
+          ],
+          "place": "under",
+          "backrest": "near"
+        }
+      ]
+    },
+    {
+      "exercise": "downward-dog-grasshopper",
+      "motion": "scripts/motion_hindu_pushup.py",
+      "view": "floor",
+      "posterAt": 0.14,
+      "reference": "downward-dog-grasshopper.mp4",
+      "metrics": "generic",
+      "motionArgs": [
+        "dog-grasshopper"
+      ],
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ]
     }
   ],
   "format": {

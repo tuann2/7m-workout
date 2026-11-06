@@ -6,6 +6,7 @@
 # --stand  camera for upright exercises (front, 35 degrees off); default is floor work
 # --side   floor work seen straight from the character's left, nearly level (holds like the plank)
 # --stand-side  upright work from 70 degrees off the front (lunges, step-ups: legs front and back)
+# --cam    extra camera arguments for render_clip.py ("--floor-yaw 0 --floor-elev 25")
 # --props  JSON list of props (a wall, a chair; see props.py)
 # --roll   extra hand-only roll in degrees (default 0; retarget.py already fixes the arm roll)
 #
@@ -28,6 +29,7 @@ while [ $# -gt 0 ]; do
     --stand-side) VIEW="--stand --stand-yaw 70"; shift ;;
     --roll) ROLL="$2"; shift 2 ;;
     --props) PROPS="$2"; shift 2 ;;
+    --cam) VIEW="$VIEW $2"; shift 2 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done

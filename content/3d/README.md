@@ -113,6 +113,29 @@ the hips track, and a standing T-pose as frame 0. Y is up, +X is the character's
 | `motion_jumping_jacks.py` | Jumping Jacks | Two cycles in 1.93 s; feet 0.7 to 2.9 hip widths, arms to about 165 degrees, turned palm-up so the elbows bend the way the joint allows (hands flare out at the sides, come in over the head), relaxed fingers, small hop |
 | `motion_plank.py` | Plank | Forearm plank held for a 4 s loop, slow breath in the mid back (forearms do not move) |
 | `motion_side_plank.py` | Side Plank | Right forearm, body raised 15 degrees, top hand on the hip; the other side is the mirrored clip |
+| `motion_wall_sit.py` | Wall Sit (`one-leg`) | Thighs level, arms crossed, wall prop; `one-leg` holds the right leg out |
+| `motion_ab_crunch.py` | Abdominal Crunch | Knees 76 degrees, shoulders curl up with arms toward the knees, 3.2 s |
+| `motion_high_knees.py` | High Knees | 0.43 s per drive, thigh to hip height, arms pumping, small hop |
+| `motion_lunge.py` | Lunge | Forward lunge, alternating, hands on the hips, 5.6 s per rep |
+| `motion_pushup_rotation.py` | Push-Up and Rotation | Push-up, then a straight-arm side plank with the top arm up, both sides |
+| `motion_step_up.py` | Step-Up | Onto a chair prop and down, leading leg alternates, 5 s per step-up |
+| `motion_triceps_dip.py` | Triceps Dip (`one-leg`) | Hands on a chair prop behind, heels down, elbows 150 to 92 degrees |
+| `motion_pushup_family.py` | Push-up variations | `kneeling`, `kneeling-staggered`, `staggered`, `diamond`, `one-leg`, `power`, `spiderman`, `grasshopper`, `decline`, `chair-assist`, `advanced-bird-dog`, `bird-dog-pushup` |
+| `motion_hindu_pushup.py` | Hindu Push-Up (`dog-grasshopper`) | Downward dog, swoop, upward dog; `dog-grasshopper` adds knee drives from the plank |
+| `motion_chair_pike.py` | Chair Pike Push-Up | Toes on a chair, hips piked about 115 degrees |
+| `motion_plank.py kneeling` | Kneeling Plank | Forearm plank on the knees |
+| `motion_side_plank_family.py` | Side plank variations | `full` (star), `kneeling`, `crunch` |
+| `motion_bird_dog.py` | Bird Dog | On hands and knees, opposite arm and leg reach, 5.9 s per side |
+| `motion_floor_family.py` | Floor work | `superman`, `swimmer`, `bicycle-crunch`, `scissor-kicks`, `windscreen-wipers`, `reverse-crunch-hug`, `v-sit-twist`, `one-leg-bridge`, `reverse-plank` |
+| `motion_legs_family.py` | Standing work | One-leg squats and hops, deadlift, lunges, split squats, chair squats, marching, rope skip, boxing, skater, hops, shuffles, drop-and-touch, burpees, squat thrusts, long jumps |
+
+Families take the variant as a third argument (`motionArgs` in `clips.json`). `body.py`
+holds the shared building blocks (eased key poses, arm and hand placement, relaxed
+fingers, stances); each key pose and tempo is set from the reference video's
+measurements (`form_metrics.py generic` for exercises without their own measure).
+Motions may declare which parts touch the floor per frame (`contacts`), which
+`retarget.py` then grounds exactly. Props (`props.py`): a wall or a chair placed where the
+body touches it at a given frame; a clip's `camera` adds view tweaks.
 
 Settings are environment variables at the top of each script. New scripts use the helpers
 in `soma.py` (rotations, forward kinematics, two-bone IK for arms and legs, saving, and

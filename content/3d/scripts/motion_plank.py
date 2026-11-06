@@ -22,6 +22,8 @@ FOREARM_IN = np.radians(float(os.environ.get("FOREARM_IN", 12)))  # forearms ang
 NECK_LIFT = float(os.environ.get("NECK_LIFT", 0.35))   # rad, head up from the body line (gaze just ahead)
 BREATH = np.radians(float(os.environ.get("BREATH", 1.2)))
 LOOP = int(os.environ.get("LOOP", 120))                # frames (4 s)
+KNEELING = len(sys.argv) > 3 and sys.argv[3] == "kneeling"  # knees down, shins up (easier)
+KNEE_Y = 0.055
 
 A_UP = soma.seg(N, "LeftArm", "LeftForeArm")
 A_LO = soma.seg(N, "LeftForeArm", "LeftHand")
@@ -36,6 +38,13 @@ def body(alpha, breath=0.0):
     soma.setr(G, "Spine2", rx(alpha - breath))
     soma.setr(G, "Chest", rx(alpha))
     soma.setr(G, "Neck1", rx(alpha - NECK_LIFT))
+    if KNEELING:
+        for side, sgn in (("Left", 1.0), ("Right", -1.0)):
+            soma.setr(G, f"{side}Shin", rx(np.radians(102)) @ soma.rz(sgn * np.radians(4)))
+            soma.setr(G, f"{side}Foot", rx(np.radians(150)))
+        x = soma.fk(N, G, np.zeros(3))
+        knees = (x[I["LeftShin"]] + x[I["RightShin"]]) / 2
+        return G, np.array([0.0, KNEE_Y - knees[1], -knees[2]])
     for toe in ("LeftToeBase", "RightToeBase"):
         soma.setr(G, toe, np.eye(3))
     x = soma.fk(N, G, np.zeros(3))
@@ -49,7 +58,7 @@ def shoulder_y(alpha):
 
 
 # Body angle where the shoulders sit one upper arm above the elbows.
-lo, hi = np.radians(60), np.radians(89.5)
+lo, hi = (np.radians(40), np.radians(89.5)) if KNEELING else (np.radians(60), np.radians(89.5))
 for _ in range(60):
     mid = (lo + hi) / 2
     if shoulder_y(mid) > ELBOW_Y + A_UP:
@@ -80,7 +89,11 @@ def pose(breath):
 
 
 poses = [pose(BREATH * np.sin(2 * np.pi * t / LOOP)) for t in range(LOOP)]
-X = soma.save(OUT, N, poses)
+contacts = None
+if KNEELING:
+    n = len(poses)
+    contacts = {k: [True] * n for k in ("LeftShin", "RightShin", "LeftForearm", "RightForearm")}
+X = soma.save(OUT, N, poses, contacts=contacts)
 print(f"body angle {np.degrees(ALPHA):.1f} deg from vertical")
 soma.report(X, planted=[("LeftForeArm", range(LOOP)), ("RightForeArm", range(LOOP)),
                         ("LeftToeBase", range(LOOP))])

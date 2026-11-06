@@ -9,9 +9,12 @@ Used by render_clip.py inside Blender. A prop is described in clips.json:
 `touch` names SOMA bones; the mesh skinned most strongly to them, at `frame`, decides the
 placement, so the prop meets the body exactly however the retarget scaled it:
   wall          front face at the back-most touch point (the character faces -Y)
-  chair under   seat top at the lowest touch point, seat centred under it
+  chair under   seat top at the lowest touch point, seat centred under it, backrest on
+                the -Y side ("backrest": "near" puts it on the +Y side)
   chair behind-edge  seat top at the lowest touch point, the seat's front edge just in
                 front of it and the chair behind the character (hands on the edge, dips)
+  chair rail    the backrest's top rail under the lowest touch point, the chair beside the
+                character with its seat away from the body (a hand resting on the chair back)
 Sizes are in metres (the rig is metre scale). Returns the corner points for framing.
 """
 
@@ -79,17 +82,38 @@ def build(specs, scene, arm, mesh, floor_z, body_top):
     wall = _material("prop_wall", 0.80, rough=0.8)
     for i, s in enumerate(specs):
         p = _touch_points(scene, arm, mesh, set(s["touch"]), int(s["frame"]))
+        p = p + np.array([0.0, float(s.get("shift", 0.0)), 0.0])  # "shift": move the prop along Y
         if s["type"] == "wall":
             y = p[:, 1].max()
             cx = p[:, 0].mean()
             corners += _box(f"wall{i}", (cx - 0.45, y, floor_z), (cx + 0.45, y + 0.08, body_top + 0.15), wall)
+        elif s["type"] == "chair" and s.get("place") == "rail":
+            # A chair beside the character, its backrest rail under the hand, the seat away
+            # from the body (toward -X when the hand is on the right).
+            top_r = p[:, 2].min()
+            hx, hy = p[:, 0].mean(), p[:, 1].mean()
+            side = -1.0 if hx < 0 else 1.0
+            x_in, x_out = hx - side * LEG / 2, hx + side * (SEAT_D - LEG / 2)
+            xlo, xhi = min(x_in, x_out), max(x_in, x_out)
+            seat_top = top_r - BACK_H
+            corners += _box(f"seat{i}", (xlo, hy - SEAT_W / 2, seat_top - SEAT_T), (xhi, hy + SEAT_W / 2, seat_top), white)
+            px = (x_in - LEG / 2, x_in + LEG / 2)
+            for ly in (hy - SEAT_W / 2, hy + SEAT_W / 2 - LEG):
+                for lx in (xlo, xhi - LEG):
+                    corners += _box(f"leg{i}", (lx, ly, floor_z), (lx + LEG, ly + LEG, seat_top - SEAT_T), white)
+                corners += _box(f"post{i}", (min(px) + 0.002, ly + 0.002, seat_top - 0.01),
+                                (max(px) - 0.002, ly + LEG - 0.002, top_r), white)
+            corners += _box(f"rail{i}", (min(px) + 0.004, hy - SEAT_W / 2 + LEG, top_r - 0.09),
+                            (max(px) - 0.004, hy + SEAT_W / 2 - LEG, top_r - 0.005), white)
         elif s["type"] == "chair":
             top = p[:, 2].min()
             cx = p[:, 0].mean()
             if s.get("place", "under") == "under":
                 # The character faces -Y and steps forward onto the seat; backrest beyond.
-                y0 = p[:, 1].mean() - SEAT_D / 2 + 0.03
+                y0 = p[:, 1].mean() - SEAT_D / 2 - 0.03
                 near, far, back_y = y0 + SEAT_D, y0, y0
+                if s.get("backrest") == "near":  # backrest on the +Y side (behind the feet)
+                    back_y = y0 + SEAT_D - LEG
             else:
                 # Hands on the front edge, chair behind the character (+Y).
                 near = p[:, 1].max() - 0.06
@@ -101,8 +125,9 @@ def build(specs, scene, arm, mesh, floor_z, body_top):
             for lx in (cx - SEAT_W / 2, cx + SEAT_W / 2 - LEG):
                 for ly in (ylo, yhi - LEG):
                     corners += _box(f"leg{i}", (lx, ly, floor_z), (lx + LEG, ly + LEG, seat_lo), white)
-                corners += _box(f"post{i}", (lx, back_y, top), (lx + LEG, back_y + LEG, top + BACK_H), white)
-            corners += _box(f"rail{i}", (cx - SEAT_W / 2, back_y, top + BACK_H - 0.09),
-                            (cx + SEAT_W / 2, back_y + LEG, top + BACK_H), white)
+                corners += _box(f"post{i}", (lx + 0.002, back_y + 0.002, top - 0.01), (lx + LEG - 0.002, back_y + LEG - 0.002, top + BACK_H + 0.01), white)
+            # Rail between the posts, a little thinner so no faces coincide.
+            corners += _box(f"rail{i}", (cx - SEAT_W / 2 + LEG, back_y + 0.004, top + BACK_H - 0.10),
+                            (cx + SEAT_W / 2 - LEG, back_y + LEG - 0.004, top + BACK_H - 0.01), white)
         print(f"prop {s['type']} from {len(p)} touch points at frame {s['frame']}")
     return corners

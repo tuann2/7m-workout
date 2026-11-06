@@ -50,7 +50,7 @@ def contact_vertices(mesh, mapping):
     """Vertex indices per contact group, by each vertex's strongest bone."""
     names = {g.index: g.name for g in mesh.vertex_groups}
     out = {k: [] for k in ("LeftShoe", "RightShoe", "LeftHand", "RightHand", "LeftForearm", "RightForearm",
-                           "Pelvis", "Back")}
+                           "Pelvis", "Back", "LeftShin", "RightShin")}
     for v in mesh.data.vertices:
         best = max(v.groups, key=lambda g: g.weight, default=None)
         if best is None:
@@ -61,6 +61,8 @@ def contact_vertices(mesh, mapping):
         elif s in ("Spine1", "Spine2", "Chest"):
             out["Back"].append(v.index)
         for lr in ("Left", "Right"):
+            if s == f"{lr}Shin":
+                out[f"{lr}Shin"].append(v.index)  # the knee is its lowest point when kneeling
             if s in CONTACT_SOMA[f"{lr}Shoe"]:
                 out[f"{lr}Shoe"].append(v.index)
             elif s.startswith(f"{lr}Hand"):

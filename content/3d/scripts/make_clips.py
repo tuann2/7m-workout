@@ -32,12 +32,15 @@ for c in clips:
     cid = c["exercise"]
     motion = OUT / "motion" / f"{cid}.npz"
     print(f"== {cid}")
-    subprocess.run([sys.executable, str(ROOT / c["motion"]), str(tpose), str(motion)], check=True)
+    subprocess.run([sys.executable, str(ROOT / c["motion"]), str(tpose), str(motion), *c.get("motionArgs", [])],
+                   check=True)
     work = OUT / "work" / cid
     cmd = [str(ROOT / "scripts/retarget_render.sh"), str(ROOT / manifest["character"]), str(motion), str(work),
            "--roll", str(c.get("handRollDegrees", manifest["handRollDegrees"]))]
     if c["view"] in ("stand", "side", "stand-side"):
         cmd.append(f"--{c['view']}")
+    if c.get("camera"):
+        cmd += ["--cam", " ".join(c["camera"])]  # per-clip camera tweak on top of the view
     if c.get("props"):
         cmd += ["--props", json.dumps(c["props"])]
     subprocess.run(cmd, check=True)

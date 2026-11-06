@@ -30,6 +30,7 @@ def env(name, default):
 SHIN = np.radians(env("SHIN", 4))
 WIDTH = env("WIDTH", 1.1)
 LOOP = int(env("LOOP", 120))
+ONE_LEG = len(sys.argv) > 3 and sys.argv[3] == "one-leg"   # right leg straight out (left works)
 BREATH = np.radians(env("BREATH", 1.5))
 
 L1 = soma.seg(N, "LeftLeg", "LeftShin")
@@ -49,6 +50,13 @@ def build(t):
     for side, sgn in body.SIDES:
         hipj = x[I[f"{side}Leg"]]
         ankle = np.array([sgn * HX * WIDTH, ANKLE_Y, hipj[2] + L1 + L2 * np.sin(SHIN)])
+        if ONE_LEG and side == "Right":
+            # The free leg straight out from the hip, level with the thigh, toes up.
+            soma.setr(G, "RightLeg", soma.rx(-np.pi / 2 + np.radians(4)))
+            soma.setr(G, "RightFoot", soma.rx(-np.pi / 2 + np.radians(4) - np.radians(15)))
+            continue
+        if ONE_LEG:
+            ankle[0] = HX * 0.6                           # the standing foot under the body
         soma.leg_ik(N, G, x, side, ankle, pole=np.array([sgn * 0.15, 0.3, 1.0]))
         soma.setr(G, f"{side}Foot", soma.ry(sgn * np.radians(8)))
     x = soma.fk(N, G, hips)
