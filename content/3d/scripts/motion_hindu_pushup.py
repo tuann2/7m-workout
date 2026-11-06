@@ -104,8 +104,8 @@ def build(p):
             sh0 = unit(N[I[f"{side}Foot"]] - N[I[f"{side}Shin"]])
             hipj = x[I[f"{side}Leg"]]
             straight = unit(toe - Rf @ FOOT - hipj)
-            th = unit((1 - k) * straight + k * unit(np.array([-sgn * 0.42, 0.12, 0.90])))
-            sh_ = unit((1 - k) * straight + k * unit(np.array([-sgn * 0.85, 0.32, -0.42])))
+            th = unit((1 - k) * straight + k * unit(np.array([-sgn * 0.42, 0.22, 0.90])))
+            sh_ = unit((1 - k) * straight + k * unit(np.array([-sgn * 0.85, 0.36, -0.42])))
             Rs = soma.rot_between(sh0, sh_)
             soma.setr(G, f"{side}Leg", soma.rot_between(th0, th))
             soma.setr(G, f"{side}Shin", Rs)

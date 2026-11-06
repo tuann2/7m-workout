@@ -112,7 +112,7 @@ def arms(G, x, p):
             punch = p["pl"] if side == "Left" else p["pr"]
             S = x[I[f"{side}Arm"]]
             Ry = ry(p["yaw"] + p["twist"])
-            guard = S + Ry @ np.array([-sgn * 0.10, 0.10, 0.22])
+            guard = S + Ry @ np.array([-sgn * 0.05, 0.03, 0.24])   # fists at the chin, a little apart
             hit = S + Ry @ np.array([-sgn * 0.12, 0.02, 0.97 * ARM])
             soma.arm_ik(N, G, x, side, (1 - punch) * guard + punch * hit, pole=Ry @ np.array([sgn * 0.6, -1.0, -0.2]))
             body.fist(G, side, G[I[f"{side}Hand"]], D(55))
@@ -133,9 +133,9 @@ def arms(G, x, p):
             elif V == "lateral-drop-and-touch":
                 lead = "Left" if p["hx"] > 0 else "Right"
                 fx = x[I[f"{lead}Foot"]]
-                floor = fx + np.array([(0.10 if lead == "Right" else -0.10) + sgn * 0.08, soma.WRIST_Y - fx[1] + 0.02, 0.18])
+                floor = fx + np.array([(0.10 if lead == "Right" else -0.10) + sgn * 0.08, 0.17 - fx[1], 0.18])
             else:
-                floor = np.array([sgn * 0.12, soma.WRIST_Y + 0.02, 0.28])
+                floor = np.array([sgn * 0.12, 0.17, 0.25])         # fingertips to the floor
             hang = S + np.array([0.0, -0.92 * ARM, 0.08])
             soma.arm_ik(N, G, x, side, (1 - p["touch"]) * hang + p["touch"] * floor, pole=np.array([sgn * 0.5, 0.0, -1.0]))
             body.relax_fingers(G, side, G[I[f"{side}Hand"]], D(10))
@@ -288,12 +288,12 @@ def keys(v):
         return [(a, 13), (b, 13), (a, 0)]
     if v == "drop-and-touch":
         st = P(lx=0.14, rx_=-0.14)
-        low = P(lx=0.14, rx_=-0.14, hy=-0.40, hz=-0.15, tilt=D(50), touch=1.0)
+        low = P(lx=0.22, rx_=-0.22, hy=-0.52, hz=-0.18, tilt=D(58), touch=1.0)
         return [(st, 16), (low, 12), (low, 4), (st, 37), (st, 0)]
     if v == "lateral-drop-and-touch":
         st = P()
-        Lo = P(lx=0.50, hx=0.28, hy=-0.30, hz=-0.10, tilt=D(45), touch=1.0)
-        Ro = P(rx_=-0.50, hx=-0.28, hy=-0.30, hz=-0.10, tilt=D(45), touch=1.0)
+        Lo = P(lx=0.58, hx=0.38, hy=-0.48, hz=-0.14, tilt=D(66), touch=1.0)
+        Ro = P(rx_=-0.58, hx=-0.38, hy=-0.48, hz=-0.14, tilt=D(66), touch=1.0)
         return [(st, 18), (Lo, 14), (Lo, 30), (st, 18), (Ro, 14), (Ro, 30), (st, 0)]
     if v in ("burpees", "squat-thrusts"):
         crouch = P(hy=-0.52, hz=-0.05, tilt=D(55), lz=0.02, rz_=0.02, lp=D(35), rp=D(35), hand=1.0)
