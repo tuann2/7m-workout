@@ -157,3 +157,94 @@ elif kind == "squat":
     pr("seconds in the lower half", dip.sum() / fps, "{:.2f}")
     still = np.abs(np.gradient(knee)) * fps < 20
     pr("seconds nearly still", still.sum() / fps, "{:.2f}")
+elif kind == "highknees":
+    leg_len = (np.linalg.norm(J["lhip"] - J["lkn"], axis=1) + np.linalg.norm(J["lkn"] - J["lan"], axis=1)).mean()
+    for side in ("l", "r"):
+        hipf = ang(sh, J[f"{side}hip"], J[f"{side}kn"])
+        pr(f"{side}: hip angle min (torso-thigh, deg)", hipf.min())
+        pr(f"{side}: knee angle at that frame", ang(J[f"{side}hip"], J[f"{side}kn"], J[f"{side}an"])[hipf.argmin()])
+    th = np.maximum(incl(J["lkn"] - J["lhip"]), incl(J["rkn"] - J["rhip"]))
+    pr("higher thigh above horizontal, max (deg)", th.max())
+    up = np.stack([J["lkn"][:, 1], J["rkn"][:, 1]], 1).argmax(1)
+    drives = (np.diff(up) != 0).sum()
+    pr("knee drives in clip", drives)
+    pr("seconds per drive (approx)", T / fps / max(drives, 1), "{:.2f}")
+    elbow = (ang(J["lsh"], J["lel"], J["lwr"]) + ang(J["rsh"], J["rel"], J["rwr"])) / 2
+    pr("elbow angle (mean)", elbow.mean())
+    pr("torso lean from vertical (mean, + forward)", (90 - incl(sh - hp)).mean())
+elif kind == "crunch":
+    lift = incl(sh - hp)
+    pr("torso above floor min / max (deg)", f"{lift.min():.0f} / {lift.max():.0f}", "{}")
+    knee = (ang(J["lhip"], J["lkn"], J["lan"]) + ang(J["rhip"], J["rkn"], J["ran"])) / 2
+    pr("knee angle (mean)", knee.mean())
+    pr("thigh above floor (mean, deg)", ((incl(J["lkn"] - J["lhip"]) + incl(J["rkn"] - J["rhip"])) / 2).mean())
+    arm = (incl(J["lwr"] - J["lsh"]) + incl(J["rwr"] - J["rsh"])) / 2
+    pr("arms above horizontal at top / bottom (deg)", f"{arm[lift.argmax()]:.0f} / {arm[lift.argmin()]:.0f}", "{}")
+    m = (lift.max() + lift.min()) / 2
+    reps = ((lift[1:] > m) & (lift[:-1] <= m)).sum()
+    pr("reps in clip", reps)
+    pr("seconds per rep", T / fps / max(reps, 1), "{:.2f}")
+    pr("share of time in the upper half", (lift > m).mean(), "{:.2f}")
+elif kind == "lunge":
+    lk, rk = ang(J["lhip"], J["lkn"], J["lan"]), ang(J["rhip"], J["rkn"], J["ran"])
+    knee = np.minimum(lk, rk)
+    b = knee.argmin()
+    front = "l" if J["lan"][b, 2] - J["ran"][b, 2] > 0 else "r"
+    pr("front knee / back knee at bottom (deg)", f"{min(lk[b], rk[b]):.0f} / {max(lk[b], rk[b]):.0f}", "{}")
+    leg_len = (np.linalg.norm(J["lhip"] - J["lkn"], axis=1) + np.linalg.norm(J["lkn"] - J["lan"], axis=1)).mean()
+    pr("step length at bottom (x leg)", np.linalg.norm((J["lan"] - J["ran"])[b][[0, 2]]) / leg_len, "{:.2f}")
+    pr("torso lean from vertical at bottom", 90 - incl(sh - hp)[b])
+    thr = knee.max() - 0.5 * (knee.max() - knee.min())
+    low = knee < thr
+    reps = ((low[1:]) & (~low[:-1])).sum()
+    pr("reps in clip", reps)
+    pr("seconds per rep", T / fps / max(reps, 1), "{:.2f}")
+    pr("share of time in the lower half", low.mean(), "{:.2f}")
+    pr("stand: knee angle (max)", knee.max())
+elif kind == "wallsit":
+    knee = (ang(J["lhip"], J["lkn"], J["lan"]) + ang(J["rhip"], J["rkn"], J["ran"])) / 2
+    pr("knee angle (mean)", knee.mean())
+    pr("hip angle shoulder-hip-knee (mean)", ((ang(sh, J["lhip"], J["lkn"]) + ang(sh, J["rhip"], J["rkn"])) / 2).mean())
+    pr("torso from vertical (mean)", (90 - incl(sh - hp)).mean())
+    pr("shin from vertical (mean)", (90 - incl(mid("lkn", "rkn") - an)).mean())
+    pr("thigh above horizontal (mean)", incl(mid("lkn", "rkn") - hp).mean())
+    pr("feet apart / hip width", (np.linalg.norm(J["lan"] - J["ran"], axis=1)
+       / np.linalg.norm(J["lhip"] - J["rhip"], axis=1)).mean(), "{:.2f}")
+elif kind == "stepup":
+    leg_len = (np.linalg.norm(J["lhip"] - J["lkn"], axis=1) + np.linalg.norm(J["lkn"] - J["lan"], axis=1)).mean()
+    dy = (J["lan"][:, 1] - J["ran"][:, 1]) / leg_len
+    pr("feet height difference max / min (x leg)", f"{dy.max():+.2f} / {dy.min():+.2f}", "{}")
+    step = np.abs(dy) > 0.25
+    for side in ("l", "r"):
+        k = ang(J[f"{side}hip"], J[f"{side}kn"], J[f"{side}an"])
+        pr(f"{side}: knee angle min", k.min())
+    pr("torso lean from vertical, max (+ forward)", (90 - incl(sh - hp)).max())
+    pr("share of time one foot up (|dy| > 0.25 leg)", step.mean(), "{:.2f}")
+    sw = ((step[1:]) & (~step[:-1])).sum()
+    pr("step-ups in clip", sw)
+    pr("seconds per step-up", T / fps / max(sw, 1), "{:.2f}")
+elif kind == "dip":
+    elbow = (ang(J["lsh"], J["lel"], J["lwr"]) + ang(J["rsh"], J["rel"], J["rwr"])) / 2
+    pr("elbow angle top / bottom", f"{elbow.max():.0f} / {elbow.min():.0f}", "{}")
+    knee = (ang(J["lhip"], J["lkn"], J["lan"]) + ang(J["rhip"], J["rkn"], J["ran"])) / 2
+    pr("knee angle (mean)", knee.mean())
+    pr("torso from vertical (mean)", (90 - incl(sh - hp)).mean())
+    pr("hip angle shoulder-hip-knee (mean)", ((ang(sh, J["lhip"], J["lkn"]) + ang(sh, J["rhip"], J["rkn"])) / 2).mean())
+    m = (elbow.max() + elbow.min()) / 2
+    reps = ((elbow[1:] < m) & (elbow[:-1] >= m)).sum()
+    pr("reps in clip", reps)
+    pr("seconds per rep", T / fps / max(reps, 1), "{:.2f}")
+    pr("share of time in the lower half", (elbow < m).mean(), "{:.2f}")
+elif kind == "pushrot":
+    elbow = (ang(J["lsh"], J["lel"], J["lwr"]) + ang(J["rsh"], J["rel"], J["rwr"])) / 2
+    pr("elbow angle max / min", f"{elbow.max():.0f} / {elbow.min():.0f}", "{}")
+    tilt = np.abs(incl(J["lsh"] - J["rsh"]))
+    pr("shoulder line tilt max (deg, 90 = stacked)", tilt.max())
+    free = np.maximum(incl(J["lwr"] - J["lsh"]), incl(J["rwr"] - J["rsh"]))
+    pr("raised arm above horizontal, max (deg)", free.max())
+    pr("hip angle shoulder-hip-ankle (min)", ang(sh, hp, an).min())
+    rot = tilt > 45
+    pr("rotations in clip", ((rot[1:]) & (~rot[:-1])).sum())
+    pr("share of time rotated (> 45 deg)", rot.mean(), "{:.2f}")
+    low = elbow < (elbow.max() + elbow.min()) / 2
+    pr("push-ups in clip", ((low[1:]) & (~low[:-1])).sum())

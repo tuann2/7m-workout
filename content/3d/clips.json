@@ -4,6 +4,7 @@
   "handRollDegrees": 0,
   "views": {
     "floor": "from the character's left, 55 degrees toward the head, 28 degrees up; for floor work (head on the character's forward axis)",
+    "side": "from the character's left, level with the body (5 degrees up); for holds whose body line matters, like the plank",
     "stand": "from the front, 35 degrees toward the character's left, 8 degrees up; for upright work"
   },
   "clips": [
@@ -74,7 +75,7 @@
     {
       "exercise": "plank",
       "motion": "scripts/motion_plank.py",
-      "view": "floor",
+      "view": "side",
       "posterAt": 0.0,
       "reference": "plank.mp4",
       "metrics": "plank",

@@ -23,7 +23,7 @@ Format of every exercise clip (product side in
 - Portrait 540x960, 30 fps, H.264, no audio, a seamless loop, with a poster image.
 - One flat background colour (`#E3E4E6`). Only the character and its contact shadow are
   drawn: no floor plane, horizon or line across the picture.
-- Fixed camera per kind of exercise (`floor`, `stand`; `content/3d/clips.json`), with the
+- Fixed camera per kind of exercise (`floor`, `side`, `stand`; `content/3d/clips.json`), with the
   distance fitted so the whole movement stays inside the frame.
 - Light level matched to the character's source photo (cloth values within about 10%).
 

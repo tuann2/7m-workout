@@ -36,8 +36,10 @@ for c in clips:
     work = OUT / "work" / cid
     cmd = [str(ROOT / "scripts/retarget_render.sh"), str(ROOT / manifest["character"]), str(motion), str(work),
            "--roll", str(c.get("handRollDegrees", manifest["handRollDegrees"]))]
-    if c["view"] == "stand":
-        cmd.append("--stand")
+    if c["view"] in ("stand", "side", "stand-side"):
+        cmd.append(f"--{c['view']}")
+    if c.get("props"):
+        cmd += ["--props", json.dumps(c["props"])]
     subprocess.run(cmd, check=True)
     clip = OUT / "clips" / f"{cid}.mp4"
     clip.write_bytes((work / "clip.mp4").read_bytes())

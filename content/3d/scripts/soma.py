@@ -136,14 +136,27 @@ def standing_frame(N):
     return G, np.array([0.0, TOE_Y - N[I["LeftToeBase"], 1], 0.0])
 
 
-def save(path, N, poses, fps=30):
-    """poses: list of (G, hips). Prepends the standing T-pose frame the retargeter needs."""
+CONTACT_GROUPS = ("LeftShoe", "RightShoe", "LeftHand", "RightHand", "LeftForearm", "RightForearm",
+                  "Pelvis", "Back")
+
+
+def save(path, N, poses, fps=30, contacts=None):
+    """poses: list of (G, hips). Prepends the standing T-pose frame the retargeter needs.
+    contacts (optional): {group: [bool per pose]} for the parts on the floor, groups from
+    CONTACT_GROUPS; retarget.py then grounds exactly those instead of guessing."""
     G0, h0 = standing_frame(N)
     Gs = np.array([G0] + [g for g, _ in poses])
     H = np.array([h0] + [h for _, h in poses])
     X = np.array([fk(N, g, h) for g, h in zip(Gs, H)])
+    extra = {}
+    if contacts:
+        C = np.zeros((len(Gs), len(CONTACT_GROUPS)), bool)
+        C[0, :2] = True  # the standing T-pose: both shoes down
+        for k, v in contacts.items():
+            C[1:, CONTACT_GROUPS.index(k)] = np.asarray(v, bool)
+        extra = dict(contacts=C, contact_names=np.array(CONTACT_GROUPS))
     np.savez(path, quats=kr.matrices_to_quaternions(Gs).astype(np.float32),
-             joints0=X[0].astype(np.float32), hips=H.astype(np.float32), fps=np.float32(fps))
+             joints0=X[0].astype(np.float32), hips=H.astype(np.float32), fps=np.float32(fps), **extra)
     return X
 
 

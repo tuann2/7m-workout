@@ -12,6 +12,10 @@ three changes to its rest alignment, which only swings each limb bone to point l
 * Feet. Both rests stand flat, so the rig's foot and toes keep their own rest instead of
   being pitched to SOMA's ankle-to-toe direction (that put the shoes on their heels).
 * Arm clearance is off: these motions are authored with the hands where they belong.
+
+After keyframing, ground() moves the body up or down so the contacts the motion puts on
+the floor touch it, and level_contacts() tips the body about the lowest contact when feet
+and hands or forearms should both touch (the limbs are not SOMA's length).
 """
 
 import argparse
@@ -45,17 +49,25 @@ WRIST_Y = 0.045
 def contact_vertices(mesh, mapping):
     """Vertex indices per contact group, by each vertex's strongest bone."""
     names = {g.index: g.name for g in mesh.vertex_groups}
-    out = {k: [] for k in ("LeftShoe", "RightShoe", "LeftHand", "RightHand")}
+    out = {k: [] for k in ("LeftShoe", "RightShoe", "LeftHand", "RightHand", "LeftForearm", "RightForearm",
+                           "Pelvis", "Back")}
     for v in mesh.data.vertices:
         best = max(v.groups, key=lambda g: g.weight, default=None)
         if best is None:
             continue
         s = mapping.get(names.get(best.group), "")
+        if s == "Hips":
+            out["Pelvis"].append(v.index)
+        elif s in ("Spine1", "Spine2", "Chest"):
+            out["Back"].append(v.index)
         for lr in ("Left", "Right"):
             if s in CONTACT_SOMA[f"{lr}Shoe"]:
                 out[f"{lr}Shoe"].append(v.index)
             elif s.startswith(f"{lr}Hand"):
                 out[f"{lr}Hand"].append(v.index)
+                out[f"{lr}Forearm"].append(v.index)
+            elif s.startswith(f"{lr}ForeArm"):
+                out[f"{lr}Forearm"].append(v.index)
     return {k: np.array(v) for k, v in out.items()}
 
 
@@ -102,6 +114,9 @@ def intended_clearance(g, hips, tpose):
         for lr in ("Left", "Right"):
             row[f"{lr}Shoe"] = min(x[I[n], 1] - rest[I[n], 1] for n in (f"{lr}Foot", f"{lr}ToeBase"))
             row[f"{lr}Hand"] = x[I[f"{lr}Hand"], 1] - WRIST_Y
+            # Forearm on the floor (plank, side plank): elbow and wrist both down.
+            fa = max(x[I[f"{lr}ForeArm"], 1], x[I[f"{lr}Hand"], 1]) - WRIST_Y
+            row[f"{lr}Forearm"] = fa if fa >= TOUCH else 0.0  # lying on the floor: no gap
         out.append(row)
     return out
 
@@ -132,6 +147,58 @@ def ground(scene, arm, mesh, contacts, floor_z, intended, scale, root_rest, root
         pb.location = pb.location + __import__("mathutils").Vector(to_basis @ (up_arm * shift[t]))
         pb.keyframe_insert("location", frame=t + 1)
     print(f"grounded: shift {shift.min() * 1000:+.1f} to {shift.max() * 1000:+.1f} mm (rig units)")
+
+
+def level_contacts(scene, arm, mesh, contacts, floor_z, intended, scale, root):
+    """When the feet and the hands or forearms are all meant to be on the floor, tip the
+    whole body about the lowest contact so the other end comes down too. ground() can
+    only move the body up or down, and the character's limbs are not SOMA's length, so
+    in a forearm plank the toes touched while the forearms hovered about 4 cm up."""
+    from mathutils import Matrix, Vector
+    zero = Vector((0.0, 0.0, 1.0))
+    worst = 0.0
+    for t in range(len(intended)):
+        touching = [k for k, v in intended[t].items() if v < TOUCH and len(contacts[k])]
+        feet = [k for k in touching if k.endswith("Shoe")]
+        hands = [k for k in touching if not k.endswith("Shoe")]
+        if not feet or not hands:
+            continue
+        scene.frame_set(t + 1)
+        pb = arm.pose.bones[root]
+        for _ in range(2):
+            co = world_coords(mesh)
+
+            def lowest(keys):
+                best = None
+                for k in keys:
+                    pts = co[contacts[k]]
+                    i = np.argmin(pts[:, 2])
+                    gap = pts[i, 2] - floor_z - max(intended[t][k], 0.0) * scale
+                    if best is None or gap < best[0]:
+                        best = (gap, pts[i])
+                return best
+
+            (gf, pf), (gh, ph) = lowest(feet), lowest(hands)
+            if abs(gh - gf) < 0.001:
+                break
+            # Pivot on the lower end, bring the higher end down by the difference.
+            (glo, plo), (ghi, phi) = ((gf, pf), (gh, ph)) if gf < gh else ((gh, ph), (gf, pf))
+            h = Vector((phi[0] - plo[0], phi[1] - plo[1], 0.0))
+            ang = np.arctan2(ghi - glo, h.length)
+            axis = zero.cross(h).normalized()
+            pivot = Vector(plo.tolist())
+            W = Matrix.Translation(pivot) @ Matrix.Rotation(ang, 4, axis) @ Matrix.Translation(-pivot)
+            pb.matrix = arm.matrix_world.inverted() @ W @ arm.matrix_world @ pb.matrix
+            bpy_update()
+            worst = max(worst, abs(np.degrees(ang)))
+        pb.keyframe_insert("rotation_quaternion", frame=t + 1)
+        pb.keyframe_insert("location", frame=t + 1)
+    print(f"contacts levelled: body tipped up to {worst:.1f} deg")
+
+
+def bpy_update():
+    import bpy
+    bpy.context.view_layer.update()
 
 
 def main():
@@ -234,8 +301,16 @@ def main():
             if parents[name] is None:
                 pb.keyframe_insert("location", frame=t)
     print(f"retargeted {len(g)} frames onto {len(order)} bones, hip scale {scale:.3f}")
-    ground(scene, arm, mesh, contacts, floor_z, intended_clearance(g, hips, tpose), scale,
-           rest[order[0]], order[0])
+    intended = intended_clearance(g, hips, tpose)
+    declared = np.load(args.motion)
+    if "contacts" in declared.files:
+        # The motion says which parts are on the floor: those touch (gap 0), others are free.
+        names = [str(n) for n in declared["contact_names"]]
+        C = declared["contacts"]
+        intended = [{k: (0.0 if C[t, names.index(k)] else 1.0) for k in names} for t in range(len(C))]
+        print("contacts declared by the motion:", ", ".join(k for k in names if C[1:, names.index(k)].any()))
+    ground(scene, arm, mesh, contacts, floor_z, intended, scale, rest[order[0]], order[0])
+    level_contacts(scene, arm, mesh, contacts, floor_z, intended, scale, order[0])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(args.out), export_format="GLB", export_animations=True)
     if args.blend:

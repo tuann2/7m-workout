@@ -1,9 +1,12 @@
 #!/bin/bash
 # Put a SOMA-77 motion on the rigged character (scripts/retarget.py), render a loop clip.
 #
-#   retarget_render.sh RIGGED.glb MOTION.npz OUT_DIR [--stand] [--roll DEG]
+#   retarget_render.sh RIGGED.glb MOTION.npz OUT_DIR [--stand | --side | --stand-side] [--roll DEG]
 #
 # --stand  camera for upright exercises (front, 35 degrees off); default is floor work
+# --side   floor work seen straight from the character's left, nearly level (holds like the plank)
+# --stand-side  upright work from 70 degrees off the front (lunges, step-ups: legs front and back)
+# --props  JSON list of props (a wall, a chair; see props.py)
 # --roll   extra hand-only roll in degrees (default 0; retarget.py already fixes the arm roll)
 #
 # Writes OUT_DIR/clip.mp4 (portrait 540x960, 30 fps, H.264, no audio, plain background
@@ -17,11 +20,14 @@ ST_PY="$LAB/vendor/SkinTokens/.venv/bin/python"
 RIG="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 MOTION="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
 OUT="$3"; shift 3
-VIEW=""; ROLL=0; BG="${BG_COLOR:-E3E4E6}"
+VIEW=""; PROPS=""; ROLL=0; BG="${BG_COLOR:-E3E4E6}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --stand) VIEW="--stand"; shift ;;
+    --side) VIEW="--floor-yaw 0 --floor-elev 5"; shift ;;
+    --stand-side) VIEW="--stand --stand-yaw 70"; shift ;;
     --roll) ROLL="$2"; shift 2 ;;
+    --props) PROPS="$2"; shift 2 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -33,7 +39,9 @@ if [ "$ROLL" != "0" ]; then
   ASSETFURNACE_DIR="$LAB" "$ST_PY" "$HERE/twist_hands.py" "$GLB" "$OUT/anim_hands.glb" "$ROLL" >> "$OUT/retarget.log" 2>&1
   GLB="$OUT/anim_hands.glb"
 fi
-blender -b -P "$HERE/render_clip.py" -- "$GLB" "$OUT/frames_render" $VIEW > "$OUT/render.log" 2>&1
+PROP_ARGS=()
+if [ -n "$PROPS" ]; then PROP_ARGS=(--props "$PROPS"); fi
+blender -b -P "$HERE/render_clip.py" -- "$GLB" "$OUT/frames_render" $VIEW "${PROP_ARGS[@]+"${PROP_ARGS[@]}"}" > "$OUT/render.log" 2>&1
 # Lay the transparent frames (character + shadow) on one flat colour.
 SIZE="$(python3 -c "import struct,sys;d=open(sys.argv[1],'rb').read(24);print('%dx%d'%struct.unpack('>II',d[16:24]))" "$OUT/frames_render/still.png")"
 ffmpeg -y -loglevel error -f lavfi -i "color=c=0x$BG:s=$SIZE:r=30" \

@@ -27,9 +27,11 @@ def env(name, default):
 CYCLE = int(env("CYCLE", 29))                 # frames per cycle (~0.97 s)
 CYCLES = int(env("CYCLES", 2))
 ARM_DOWN = np.radians(env("ARM_DOWN", 20))    # arm from hanging, at the bottom
-ARM_UP = np.radians(env("ARM_UP", 130))       # arm from hanging, at the top
+ARM_UP = np.radians(env("ARM_UP", 140))       # arm from hanging, at the top
 ELBOW_UP = np.radians(env("ELBOW_UP", 58))    # elbow bend at the top (forearm toward the head)
-ELBOW_DOWN = np.radians(env("ELBOW_DOWN", 38))  # elbow bend at the bottom (hands out to the sides)
+ELBOW_DOWN = np.radians(env("ELBOW_DOWN", 40))  # elbow bend at the bottom (hands out to the sides)
+TWIST = np.radians(env("TWIST", 160))          # arm turned palm-up about its own axis
+CURL = np.radians(env("CURL", 12))            # relaxed finger curl per joint (scaled per joint)
 FEET_IN = env("FEET_IN", 0.7)                 # ankle width / hip width, feet together
 FEET_OUT = env("FEET_OUT", 2.9)               # ankle width / hip width, feet apart
 HOP = env("HOP", 0.05)                        # hop height (SOMA metres)
@@ -62,8 +64,18 @@ def pose(k, flying):
         soma.setr(G, f"{side}Shin", rz(sgn * abd) @ rx(knee / 2))
         soma.setr(G, f"{side}Foot", rx(point))
         # Arms swing in the frontal plane; T-pose arm is along +-X, hanging is rz(-+90).
-        soma.setr(G, f"{side}Arm", rz(sgn * (arm - np.pi / 2)))
-        soma.setr(G, f"{side}ForeArm", rz(sgn * (arm + elbow - np.pi / 2)))
+        # The whole arm is turned palm-up about its own axis first (TWIST), so the elbow
+        # bends the way its hinge allows: hands flare out at the bottom, come in over the
+        # head at the top. In the untwisted T-pose frame the palm faces -Y and flexion
+        # turns the forearm toward it, which is rz(-sgn * angle).
+        raise_ = rz(sgn * (arm - np.pi / 2)) @ rx(-TWIST)
+        soma.setr(G, f"{side}Arm", raise_)
+        soma.setr(G, f"{side}ForeArm", raise_ @ rz(-sgn * elbow))
+        # Relaxed hand: fingers curl a little more at each joint, the thumb slightly.
+        for finger in ("Index", "Middle", "Ring", "Pinky"):
+            for j, curl in ((2, CURL * 0.5), (3, CURL * 1.2), (4, CURL * 1.8)):
+                soma.setr(G, f"{side}Hand{finger}{j}", raise_ @ rz(-sgn * (elbow + curl)))
+        soma.setr(G, f"{side}HandThumb2", raise_ @ rz(-sgn * (elbow + CURL * 0.4)))
     x = soma.fk(N, G, np.zeros(3))
     low = min(x[I["LeftToeBase"], 1], x[I["RightToeBase"], 1])
     return G, np.array([0.0, soma.TOE_Y - low + HOP * flying, 0.0])

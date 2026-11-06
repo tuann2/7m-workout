@@ -54,6 +54,8 @@ Views (fixed, so every clip of a kind is filmed the same way; the distance is fi
 the whole movement stays in the frame):
 - `floor`: from the character's left, 55 degrees toward the head, 28 degrees up. Floor
   motions put the head on the character's forward axis (+Z).
+- `side`: from the character's left, 5 degrees up: the body line seen straight on, for
+  holds like the plank.
 - `stand`: from the front, 35 degrees toward the character's left, 8 degrees up.
 
 ## Retargeting
@@ -65,8 +67,11 @@ alignment, which only swings each limb bone to point like SOMA's:
   so the wrist does not twist (a hand-only roll pinched the wrists thin).
 - Feet keep the character's own flat rest, and each sole is then levelled on the
   standing frame (ankle skin follows the shin too).
-- Grounding: every frame, contacts the motion puts on the floor (shoes, hands) are made
-  to touch it; frames without contact (a hop) follow their neighbours.
+- Grounding: every frame, contacts the motion puts on the floor (shoes, hands, forearms)
+  are made to touch it; frames without contact (a hop) follow their neighbours. When the
+  feet and the hands or forearms should both touch, the body is also tipped about the
+  lowest contact (up to about 3 degrees), because the character's limbs are not SOMA's
+  length: in the plank the forearms hovered about 4 cm up before this.
 - Arm clearance (meant for preset moves) is off.
 
 ## Review
@@ -105,7 +110,7 @@ the hips track, and a standing T-pose as frame 0. Y is up, +X is the character's
 | `motion_pushup.py` | Push-Up | One rep per 3.1 s loop; hands 1.5 shoulder widths, elbows about 60 degrees from the torso, chest near the floor |
 | `motion_mountain_climbers.py` | Mountain Climbers | Running style, legs half a cycle apart, hips level with the shoulders, 0.43 s per leg switch |
 | `motion_squat.py` | Squat | Stand, down, hold, up, stand in 4.3 s; arms reach forward, torso leans about 45 degrees |
-| `motion_jumping_jacks.py` | Jumping Jacks | Two cycles in 1.93 s; feet 0.7 to 2.9 hip widths, arms to about 165 degrees with bent elbows, small hop |
+| `motion_jumping_jacks.py` | Jumping Jacks | Two cycles in 1.93 s; feet 0.7 to 2.9 hip widths, arms to about 165 degrees, turned palm-up so the elbows bend the way the joint allows (hands flare out at the sides, come in over the head), relaxed fingers, small hop |
 | `motion_plank.py` | Plank | Forearm plank held for a 4 s loop, slow breath in the mid back (forearms do not move) |
 | `motion_side_plank.py` | Side Plank | Right forearm, body raised 15 degrees, top hand on the hip; the other side is the mirrored clip |
 

@@ -3,6 +3,7 @@ loop clip on a plain background.
 
     blender -b -P render_clip.py -- IN.glb OUT_DIR [--stand] [--first 2] [--size 540x960]
                                     [--samples 24] [--light 0.2] [--still-only]
+                                    [--stand-yaw 35] [--props JSON]
 
 Writes OUT_DIR/frames/f_####.png (RGBA). The floor is a Cycles shadow catcher at the
 lowest point of the clip, so only the character and its shadow are opaque; the caller
@@ -81,6 +82,13 @@ for f in range(scene.frame_start, scene.frame_end + 1, 2):
     scene.frame_set(f)
     pts += world_verts()
 floor_z = min(p.z for p in pts)
+if "--props" in argv:
+    # A wall or a chair placed where the body touches it (props.py); framed with the body.
+    import json
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import props
+    pts += props.build(json.loads(opt("--props", "[]")), scene, arm, meshes[0], floor_z,
+                       max(p.z for p in pts))
 lo = Vector((min(p.x for p in pts), min(p.y for p in pts), floor_z))
 hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
 center = (lo + hi) / 2
@@ -89,7 +97,7 @@ size = max(hi - lo)
 # Camera direction.
 front, left = Vector((0, -1, 0)), Vector((1, 0, 0))
 if STAND:
-    yaw, elev = math.radians(35), math.radians(8)
+    yaw, elev = math.radians(float(opt("--stand-yaw", 35))), math.radians(float(opt("--stand-elev", 8)))
     horiz = front * math.cos(yaw) + left * math.sin(yaw)
 else:
     yaw, elev = math.radians(float(opt("--floor-yaw", 55))), math.radians(float(opt("--floor-elev", 28)))
