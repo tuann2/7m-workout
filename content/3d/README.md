@@ -1,0 +1,92 @@
+# 3D Exercise Clips
+
+Sources and scripts for the exercise illustration clips: one rigged 3D character, motion
+authored as joint rotations, rendered in Blender. Product rules for the clips are in
+[docs/product/content.md](../../docs/product/content.md); sources and licences in
+[decision 0003](../../docs/decisions/0003-content-sources-and-copyright.md).
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `character/source/` | Front and back pictures the character was built from (made by the owner with Google Gemini) |
+| `character/character_rigged.glb` | The character: Pixal3D mesh, AssetFurnace Finish, SkinTokens rig (52 bones) |
+| `character/provenance.json` | Hashes, tools, versions, settings and licences for the character |
+| `scripts/` | Character build, motion, render and measurement scripts |
+| `out/` | Generated files (git-ignored) |
+
+## Tools (outside the repository)
+
+| Tool | Used for | Install |
+| --- | --- | --- |
+| [AssetFurnace](https://github.com/Bingeljell/image-to-3dlab) v0.5.7 | Character build, retargeting | Clone the `v0.5.7` tag to `~/tools/image-to-3dlab`. That tag has no `pyproject.toml`: make the venv with `uv venv --python 3.11 .venv` and `uv pip install --python .venv/bin/python -r requirements.lock`. Then `scripts/bootstrap_pixal3d.py --yes`, `scripts/bootstrap_pixal3d.py --multiview --weights-only --yes` and `scripts/bootstrap_autorig.py --yes` (about 18 GB in total). Pixal3D compiles with Metal and needs full Xcode, `ninja` and `cmake` |
+| Blender 4.2+ | Rendering | Tested with 5.2.3 |
+| ffmpeg | Encoding | Tested with 8.1.2 |
+| MediaPipe | Motion from a video (optional) | A separate Python 3.11 venv with `mediapipe opencv-python-headless numpy scipy`; model `pose_landmarker_heavy.task` from Google's MediaPipe model storage at `~/tools/mediapipe/` |
+
+Set `ASSETFURNACE_DIR` and `MEDIAPIPE_POSE_MODEL` if the tools live elsewhere. AssetFurnace
+sends a daily usage ping unless `DO_NOT_TRACK=1` is set; `build_character.sh` sets it.
+
+## Make a clip
+
+Run from `content/3d/` with AssetFurnace's Python (`PY=~/tools/image-to-3dlab/.venv/bin/python`):
+
+```bash
+$PY scripts/make_soma_tpose.py out/soma_tpose.npy            # once
+$PY scripts/motion_pushup.py out/soma_tpose.npy out/push-up.npz
+scripts/retarget_render.sh character/character_rigged.glb out/push-up.npz out/push-up
+# upright exercises: add --stand for the front camera
+scripts/retarget_render.sh character/character_rigged.glb out/squat.npz out/squat --stand
+```
+
+`out/<name>/clip.mp4` is 960x540, 30 fps, H.264, no audio; `contact_sheet.png` shows eight
+frames. Each motion script prints checks (hand and foot drift, lowest joint above the
+floor); a planted hand or foot should drift under a few millimetres and no joint should
+go below the floor.
+
+## Motion
+
+Every motion is a `.npz` in the SOMA-77 format that AssetFurnace's
+`scripts/kimodo_retarget.py` reads: world rotations per joint relative to the SOMA T-pose,
+the hips track, and a standing T-pose as frame 0. Y is up, +X is the character's left,
++Z is forward.
+
+| Script | Exercise | Notes |
+| --- | --- | --- |
+| `motion_pushup.py` | Push-Up | One rep per 3.1 s loop; hands 1.5 shoulder widths, elbows about 60 degrees from the torso, chest near the floor |
+| `motion_mountain_climbers.py` | Mountain Climbers | Running style, legs half a cycle apart, hips level with the shoulders, 0.43 s per leg switch |
+| `motion_squat.py` | Squat | Stand, down, hold, up, stand in 4.3 s; arms reach forward, torso leans about 45 degrees |
+
+Settings are environment variables at the top of each script. Planted hands and feet are
+solved with two-bone IK and checked every frame.
+
+Motion from a self-recorded video: `extract_pose.py` (MediaPipe venv) writes per-frame
+landmarks, `mp_to_soma.py` turns them into a motion (`--anchor hands` for floor work,
+`--flat-feet`, `--head-blend 0.5`, `--level`, `--loop-blend 4`). Single-camera capture
+gets depth wrong, so check form against the reference before using it.
+
+## Checking form against the J&J videos
+
+The J&J videos are a technique reference only (decision 0003): measure, then tune the
+keyframes. Nothing from the XAPK enters the repository. Extract the XAPK outside the
+repository, run `extract_pose.py` on the J&J clip, then compare:
+
+```bash
+$PY scripts/form_metrics.py pushup mp  /path/outside/repo/pushup_pose.npz
+$PY scripts/form_metrics.py pushup soma out/push-up.npz out/soma_tpose.npy
+$PY scripts/compare_rows.py out/compare_pushup.png 6 "J&J=/path/outside/repo/pushup.mp4" "3D=out/push-up/clip.mp4"
+```
+
+`form_metrics.py` prints only summary numbers (tempo, joint-angle extremes, ratios). The
+J&J push-up is filmed from the side, so its depth-dependent numbers are approximate.
+
+## Rebuilding the character
+
+```bash
+scripts/build_character.sh character/source/front.png character/source/back.png out/character
+```
+
+About 7 minutes on an M4 Pro (24 GB). The silhouette check should report an overlap of
+about 0.85 or more. Rigging is not bit-for-bit repeatable, so a rebuilt character needs a
+new review and a new hand-roll check (`--roll`) before it replaces the committed one.
+Picture requirements are in the plan's "Minh hoạ" section.

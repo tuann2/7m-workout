@@ -38,3 +38,6 @@ content/raw/
 
 # Local agent worktrees
 .claude/worktrees/
+
+# 3D content: generated clips and intermediates
+content/3d/out/

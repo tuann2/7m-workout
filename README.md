@@ -10,6 +10,9 @@ No accounts, no analytics, no ads
 This project is not affiliated with or endorsed by Johnson & Johnson. It uses
 none of the original app's videos, audio, texts or code
 ([decision 0003](docs/decisions/0003-content-sources-and-copyright.md)).
+The 3D character in the exercise clips was made with AI tools: pictures generated
+with Google Gemini, turned into a rigged 3D model with AssetFurnace (Pixal3D,
+SkinTokens).
 
 Status: in development. Product spec: [docs/product/](docs/product/README.md).
 Plan: [docs/plans/active/7m-workout-nt0-v1.md](docs/plans/active/7m-workout-nt0-v1.md).
@@ -21,6 +24,7 @@ Plan: [docs/plans/active/7m-workout-nt0-v1.md](docs/plans/active/7m-workout-nt0-
 | `ios/` | SwiftUI app — Xcode project `SevenMinWorkout.xcodeproj`, scheme `SevenMinWorkout` |
 | `android/` | Kotlin + Jetpack Compose app — Gradle project, module `:app` |
 | `docs/` | Product intent, decisions, runbooks, plans ([map](docs/README.md)) |
+| `content/3d/` | 3D character and the scripts that make the exercise clips ([README](content/3d/README.md)) |
 | `scripts/validate.sh` | Build and test both apps |
 | `AGENTS.md`, `CLAUDE.md` | Instructions for coding agents ([repository-harness](https://github.com/hoangnb24/repository-harness)) |
 

@@ -4,12 +4,12 @@ Ngày: 2026-11-03
 
 ## Trạng thái
 
-Active. M0 đang làm trên nhánh `m0-spec-foundation`. Spike 3D làm thử 5 video chạy song song trong một worktree riêng để đo thời gian. Người review vẫn góp ý được theo các câu hỏi bên dưới.
+Active. M0 đang làm trên nhánh `m0-spec-foundation`. Spike chọn nhân vật 3D xong ngày 2026-11-06, kết quả ở mục "Minh hoạ". Người review vẫn góp ý được theo các câu hỏi bên dưới.
 
 ### Cần người review trả lời
 
-1. Nhân vật 3D làm bằng MPFB có đủ "giống người thật" cho một app tập luyện không? Hay nên dùng tài sản trả phí, hoặc phương án lai với Kling Motion Control (mục "Minh hoạ")?
-2. Mocap từ một camera điện thoại có đủ tốt cho 72 bài, nhất là các bài nằm sàn, hay nên ưu tiên keyframe và Mixamo?
+1. ~~Nhân vật 3D làm bằng MPFB có đủ "giống người thật" không?~~ Spike đã chọn cách dựng nhân vật từ ảnh bằng AssetFurnace thay cho MPFB (mục "Minh hoạ").
+2. Mocap từ một camera điện thoại có đủ tốt cho 72 bài, nhất là các bài nằm sàn, hay nên ưu tiên keyframe? Spike cho thấy: keyframe bằng script làm tốt hai bài nằm sàn khó (chống đẩy, leo núi). Mocap MediaPipe từ một video bắt được nhịp và dáng bài squat, nhưng phải dọn bàn chân và đầu, và chưa thử với bài nằm sàn.
 3. Ước lượng 3–4 tuần làm việc khi AI viết code có thực tế không? Phần nào dễ trễ nhất?
 4. Có nên giữ tên "7M Workout Nt0" khi phát hành công khai không (mục "Rủi ro và phục hồi")?
 5. Còn rủi ro nào chưa được nêu?
@@ -59,7 +59,7 @@ Phân tích từ file XAPK bản 2.8.5 (bản cuối): dữ liệu trong `assets
 - Kiểm tra bằng `scripts/validate.sh ios|android|all`. Lệnh chi tiết nằm ở `docs/runbooks/`. Android chưa có unit test và chưa chạy thử trên máy hay emulator.
 - `docs/product/` còn trống. Theo `AGENTS.md`, nội dung bài tập, thời lượng và luật sản phẩm phải được ghi ở đó trước khi viết code. Mọi con số trong plan này là đề xuất. Chúng chỉ thành luật khi được ghi vào `docs/product/` ở M0.
 - File XAPK nằm ở gốc repo. File chưa được track nhưng cũng chưa có trong `.gitignore`. Repo chưa có remote.
-- Máy phát triển: Apple M4 Pro, RAM 24 GB, Xcode 27.2, Android SDK, ffmpeg 8.1.2. Chưa cài Blender và MediaPipe.
+- Máy phát triển: Apple M4 Pro, RAM 24 GB, Xcode 27.2, Android SDK, ffmpeg 8.1.2, Blender 5.2.3. AssetFurnace (khoảng 18 GB cả weights) và MediaPipe cài ngoài repo, trong `~/tools`.
 
 ### Ranh giới bản quyền
 
@@ -153,17 +153,30 @@ Ngoài phạm vi v1:
 
 Claude viết script Python điều khiển Blender, chạy nền bằng lệnh `blender -b -P`. Quy trình gồm 5 bước:
 
-1. **Nhân vật.** Spike so sánh các nguồn sau:
-   - MPFB, bản MakeHuman chạy trong Blender. Theo hiểu biết hiện tại, file xuất ra theo giấy phép CC0, cần kiểm tra lại.
-   - Nhân vật có sẵn trên Mixamo.
-   - Nhân vật dựng từ ảnh AI bằng công cụ image-to-3D (Meshy, Tripo, Hunyuan3D).
-   - Tài sản trả phí (Character Creator, Daz).
+1. **Nhân vật.** Spike ngày 2026-11-06 chọn cách dựng nhân vật từ ảnh bằng [AssetFurnace](https://github.com/Bingeljell/image-to-3dlab) (bản 0.5.7), chạy hoàn toàn trên máy. Các nguồn khác từng được cân nhắc là MPFB (MakeHuman trong Blender), nhân vật có sẵn của Mixamo, và tài sản trả phí như Character Creator hay Daz.
 
-   Tiêu chí chọn: độ giống người thật, có khung xương chuẩn, và giấy phép cho phép đăng video lên repo công khai.
-2. **Chuyển động.** Mỗi bài dùng một trong ba nguồn:
-   - Claude đặt góc khớp cho từng tư thế (keyframe): dùng cho bài giữ tư thế và bài đơn giản.
-   - Hoạt hoạ có sẵn của Mixamo: dùng cho bài phổ biến.
-   - Mocap: chủ repo quay clip tập bằng điện thoại. Tool MediaPipe chạy trên máy nhận ra tư thế trong clip, rồi script áp chuyển động đó lên khung xương nhân vật và lọc rung, lọc trượt chân.
+   Quy trình đã chạy được:
+   - Chủ repo tạo hai ảnh bằng Gemini: mặt trước và mặt sau, tư thế chữ A, tay tách khỏi thân, nền xám trơn. Script so hình bóng hai ảnh trước khi dựng. Độ trùng phải từ khoảng 0,85 trở lên (cặp đã dùng đạt 0,91).
+   - Pixal3D dựng mesh từ cả hai ảnh (khoảng 4 phút trên M4 Pro 24 GB).
+   - Bước Finish của AssetFurnace giảm lưới còn 50.000 mặt và chép màu thật từ ảnh lên bề mặt (Pixel Match), mất 27 giây.
+   - SkinTokens tự gắn khung xương 52 xương, có cả ngón tay (khoảng 1 phút).
+   - Chuyển động ở định dạng khung xương SOMA-77 được áp lên nhân vật bằng bộ retarget của AssetFurnace. Sau đó xoay bàn tay 180° vì lòng bàn tay trong ảnh ngửa ra trước.
+
+   Kết quả: khuôn mặt nhận ra được, màu da và quần áo khớp ảnh, mặt sau khớp ảnh sau. Vấn đề đã gặp và cách xử lý:
+   - Tay buông sát thân trong ảnh làm tay dính vào quần: phải dùng ảnh tư thế chữ A.
+   - Lòng bàn tay ngửa trong ảnh: phải xoay bàn tay sau retarget.
+   - Bàn tay khép chưa phẳng hẳn khi chống xuống sàn.
+
+   Giấy phép (đã đọc văn bản ngày 2026-11-06):
+   - AssetFurnace: Apache 2.0. SkinTokens: MIT. Pixal3D: MIT cho code và weights.
+   - Bộ mã hoá ảnh DINOv3 đi kèm Pixal3D theo DINOv3 License. Giấy phép này không cấm dùng thương mại và không nói gì về đầu ra như mesh hay video. Các điều kiện của nó áp dụng khi phân phối lại chính weights, mà repo không làm việc đó.
+   - Ảnh Gemini: theo Google Terms of Service, Google "won't claim ownership" với nội dung người dùng tạo. Điều khoản cấm làm người khác tưởng nội dung AI là do người làm, nên README và màn hình giới thiệu cần nói rõ nhân vật được dựng bằng công cụ AI.
+   - Không dùng nhánh Hunyuan3D của AssetFurnace, vì giấy phép của nó không áp dụng ở EU, Anh và Hàn Quốc.
+2. **Chuyển động.** Mọi nguồn đều xuất ra cùng một định dạng (khung xương SOMA-77) rồi qua cùng bộ retarget. Mỗi bài dùng một trong hai nguồn:
+   - Keyframe bằng script: Claude tính góc khớp theo kỹ thuật của bài, có ràng buộc bàn tay, bàn chân cố định trên sàn và không khớp nào xuyên sàn. Spike đã làm chống đẩy, leo núi và squat theo cách này, mỗi bài mất khoảng 1–2 giờ tinh chỉnh. Video J&J của cùng bài là mẫu kỹ thuật: script đo nhịp, độ sâu, góc khớp và vị trí tay chân từ video đó, rồi chỉnh keyframe cho các số đo khớp nhau.
+   - Mocap: MediaPipe chạy trên máy nhận ra 33 điểm khớp trong một video, script chuyển sang SOMA-77, lọc rung, ép bàn chân phẳng và giữ đầu ổn định. Spike đã thử với một clip squat do Veo tạo: bắt đúng nhịp và dáng, nhưng độ sâu động tác bị giới hạn bởi chính video. Video cho bài thật nên do chủ repo tự quay.
+
+   Khung xương của SkinTokens không theo tên xương của Mixamo, nên hoạt hoạ Mixamo không còn dùng trực tiếp được.
 3. **Render.**
    - Cảnh và ánh sáng cố định. Góc máy cố định cho từng bài, ghi trong catalog.
    - Tư thế cuối trùng tư thế đầu để vòng lặp liền mạch.
@@ -181,9 +194,9 @@ Claude viết script Python điều khiển Blender, chạy nền bằng lệnh 
 
 Khởi động và giãn cơ được dựng thành chuỗi khoảng 10–15 động tác ngắn chạy bằng engine, thay cho video dài như app gốc. Tổng cộng khoảng 85 clip.
 
-Nếu nhân vật MPFB chưa đủ giống người thật thì có hai hướng:
-- Dùng tài sản trả phí.
-- Dùng clip 3D làm mẫu chuyển động cho Kling Motion Control. Kling sẽ áp chuyển động đó lên một nhân vật trông như người thật. Cách này tốn phí API và phải xem điều khoản của dịch vụ.
+Nhân vật đã gắn xương, hai ảnh nguồn và các script nằm trong [`content/3d/`](../../../content/3d/README.md). Các công cụ AssetFurnace, Blender và MediaPipe cài ngoài repo. README trong thư mục đó ghi cách cài và cách render một clip.
+
+Nếu cần nhân vật trông thật hơn nữa: dùng clip 3D làm mẫu chuyển động cho Kling Motion Control. Cách này tốn phí API và phải xem điều khoản của dịch vụ.
 
 ### Giọng đọc AI
 
@@ -212,11 +225,11 @@ Nếu nhân vật MPFB chưa đủ giống người thật thì có hai hướng
 
 | Rủi ro | Cách giảm |
 |---|---|
-| Nhân vật 3D chưa đủ giống người thật | Chạy spike trước khi làm hàng loạt. Dự phòng bằng tài sản trả phí hoặc phương án lai với Kling |
-| Mocap từ một camera điện thoại bị rung, trượt chân, sai ở bài nằm sàn | Lọc chuyển động. Dùng keyframe hoặc Mixamo cho bài khó nhận diện |
+| Nhân vật méo ở khớp khi gập mạnh (vai, cổ tay, bàn tay) | Duyệt từng clip. Nhân vật chính thức có bàn tay hơi khum khi chống sàn. Nếu clip nào không chấp nhận được thì dựng lại nhân vật từ ảnh có lòng bàn tay hướng vào đùi |
+| AssetFurnace còn mới (ra đời tháng 10/2026), có thể đổi cách dùng giữa các bản | Ghim bản 0.5.7; script spike chỉ dùng các bước gọi được bằng dòng lệnh |
+| Mocap từ một camera điện thoại bị rung, trượt chân, sai ở bài nằm sàn | Lọc chuyển động, ép bàn chân phẳng. Dùng keyframe bằng script cho bài nằm sàn và bài khó nhận diện |
 | Động tác sai kỹ thuật gây chấn thương | Duyệt từng clip, có người chuyên môn xem bài khó, khuyến cáo hỏi ý kiến bác sĩ, bài nào cũng có phương án dễ hơn |
-| Lỡ đưa tài sản của J&J hoặc file cấm phân phối lại lên repo công khai | `.gitignore`, test kiểm tra nguồn gốc trong catalog, rà `git ls-files` trước mỗi lần push |
-| Tên "7M Workout Nt0" trùng tên hiển thị "7M Workout" của app J&J nên có thể bị khiếu nại nhãn hiệu | Chuẩn bị tên dự phòng trước v1 |
+| Lỡ đưa tài sản của J&J hoặc file cấm phân phối lại lên repo công khai | `.gitignore`, test kiểm tra nguồn gốc trong catalog, rà `git ls-files` trước mỗi lần push || Tên "7M Workout Nt0" trùng tên hiển thị "7M Workout" của app J&J nên có thể bị khiếu nại nhãn hiệu | Chuẩn bị tên dự phòng trước v1 |
 | Hai app chạy khác nhau | Catalog và fixture dùng chung. Milestone chỉ đóng khi cả hai app cùng qua |
 | iOS dừng trình phát khi khoá màn hình | Spike ngay đầu M2 |
 | Hãng điện thoại Android chặn app chạy nền | Test trên máy thật, hướng dẫn người dùng tắt tối ưu pin cho app |
@@ -274,8 +287,12 @@ Milestone chỉ đóng khi cả hai app cùng qua một bộ fixture và một c
     - Tải APK từ Release về một máy chưa từng cài app, cài được và tập trọn bài gốc.
     - Cài bản mới đè lên bản cũ mà dữ liệu vẫn còn nguyên.
 - [ ] **Nội dung 3D (song song từ M0, 2–3 tuần).**
-  - Spike chọn nhân vật (1–2 ngày) với ba bài Squat, Jumping Jacks, Push-Up.
+  - [x] Spike chọn nhân vật (2026-11-06). Chọn AssetFurnace. Đã thử chống đẩy và leo núi bằng keyframe, squat bằng mocap từ video. Dựng một nhân vật hết khoảng 7 phút, render một clip khoảng 1 phút.
+  - [x] Chọn nhân vật chính thức (2026-11-06): dùng nhân vật dựng ở lần thử thứ ba, từ hai ảnh chủ repo tạo bằng Gemini. File đã gắn xương và hai ảnh nằm trong `content/3d/character/`.
   - Dựng quy trình render (3–4 ngày).
+    - [x] Chuyển script spike vào `content/3d/scripts/`, bỏ đường dẫn cố định. Chạy lại từ repo ra đúng các file chuyển động như bản spike, khung hình render giống từng pixel.
+    - [ ] Cố định góc máy cho từng bài, ghi trong catalog.
+    - [ ] Điền trường `media` trong catalog và script chép clip vào hai app.
   - Làm chuyển động và render khoảng 85 clip (1–2 tuần).
   - Xong khi: bài nào trong catalog cũng có clip đã duyệt và ghi đủ nguồn gốc.
 - [ ] **Giọng đọc (song song, 2–3 ngày).**
@@ -301,13 +318,18 @@ Milestone chỉ đóng khi cả hai app cùng qua một bộ fixture và một c
 - 2026-11-03: Tên repo là `7m-workout`.
 - 2026-11-03: Các quyết định lâu dài được ghi thành bản ghi [0002](../../decisions/0002-offline-no-accounts.md), [0003](../../decisions/0003-content-sources-and-copyright.md), [0004](../../decisions/0004-shared-catalog-and-test-fixtures.md), [0005](../../decisions/0005-public-github-releases.md).
 - 2026-11-03: Spec trong `docs/product/` giữ thời gian nghỉ 5 giây của workout gốc như dữ liệu J&J (6:55), thay vì 10 giây. Điểm này nằm trong danh sách cần duyệt ở `docs/product/catalog.md`.
+- 2026-11-06: Nhân vật 3D dựng từ hai ảnh Gemini (trước và sau) bằng AssetFurnace với Pixal3D và SkinTokens, thay cho MPFB. Chủ repo chọn sau khi xem kết quả spike. App hiện chưa định làm thương mại. Ghi vào [0003](../../decisions/0003-content-sources-and-copyright.md).
+- 2026-11-06: Video bài tập của J&J chỉ dùng làm mẫu kỹ thuật. Được đo nhịp, độ sâu, góc khớp và vị trí tay chân để chỉnh keyframe của mình. Không dùng chuyển động trích từ video J&J: đã thử với chống đẩy, leo núi, squat và kết quả kém hơn keyframe, nên chủ repo bỏ hướng này. Ghi ở [0003](../../decisions/0003-content-sources-and-copyright.md).
+- 2026-11-06: Nhân vật chính thức là nhân vật dựng từ hai ảnh chủ repo tạo bằng Gemini. File nhân vật đã gắn xương, hai ảnh nguồn và file nguồn gốc được đưa vào repo ở `content/3d/character/`, để render lại được chỉ từ repo.
 
 Đang dùng mặc định, chưa được xác nhận rõ:
 - Không quảng cáo.
 - Mỗi milestone làm xong cả hai app.
 - Build bản phát hành bằng script trên máy chủ repo.
 
-Chưa chốt: tên dự phòng, nguồn nhân vật 3D, dịch vụ giọng đọc.
+Chưa chốt:
+- Tên dự phòng.
+- Dịch vụ giọng đọc.
 
 ## Kiểm chứng
 

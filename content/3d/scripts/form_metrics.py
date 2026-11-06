@@ -1,0 +1,122 @@
+"""Form metrics for one exercise, from either a MediaPipe pose file or a SOMA-77 motion.
+
+Only summary numbers come out (tempo, joint-angle extremes, ratios), the functional facts
+of the technique; no trajectory is written anywhere.
+
+    python form_metrics.py pushup|climber|squat mp  POSE.npz
+    python form_metrics.py pushup|climber|squat soma MOTION.npz SOMA_TPOSE.npy
+"""
+import os
+import sys
+
+import numpy as np
+
+LAB = os.path.expanduser(os.environ.get("ASSETFURNACE_DIR", "~/tools/image-to-3dlab"))
+sys.path.insert(0, os.path.join(LAB, "scripts"))
+
+kind, src, path = sys.argv[1], sys.argv[2], sys.argv[3]
+NAMES = ["lsh", "rsh", "lel", "rel", "lwr", "rwr", "lhip", "rhip", "lkn", "rkn", "lan", "ran", "lft", "rft", "nose"]
+
+if src == "mp":
+    d = np.load(path)
+    W = d["world"] * np.array([1.0, -1.0, -1.0])  # Y up
+    fps = float(d["fps"])
+    idx = dict(lsh=11, rsh=12, lel=13, rel=14, lwr=15, rwr=16, lhip=23, rhip=24, lkn=25, rkn=26,
+               lan=27, ran=28, lft=31, rft=32, nose=0)
+    J = {k: W[:, v] for k, v in idx.items()}
+else:
+    import kimodo_retarget as kr
+    g, j0, hips = kr.load_motion(__import__("pathlib").Path(path))
+    g, hips = g[1:], hips[1:]  # drop the standing T-pose frame
+    N = np.load(sys.argv[4])
+    fps = 30.0
+    X = np.zeros((len(g), 77, 3))
+    for t in range(len(g)):
+        X[t, 0] = hips[t]
+        for j, p in enumerate(kr.SOMA77_PARENTS):
+            if p >= 0:
+                X[t, j] = X[t, p] + g[t, p] @ (N[j] - N[p])
+    I = kr.SOMA_INDEX
+    m = dict(lsh="LeftArm", rsh="RightArm", lel="LeftForeArm", rel="RightForeArm", lwr="LeftHand",
+             rwr="RightHand", lhip="LeftLeg", rhip="RightLeg", lkn="LeftShin", rkn="RightShin",
+             lan="LeftFoot", ran="RightFoot", lft="LeftToeBase", rft="RightToeBase", nose="Head")
+    J = {k: X[:, I[v]] for k, v in m.items()}
+
+T = len(J["lsh"])
+
+
+def ang(a, b, c):
+    """Interior angle at b, degrees, per frame."""
+    u, v = a - b, c - b
+    cos = (u * v).sum(1) / np.linalg.norm(u, axis=1) / np.linalg.norm(v, axis=1)
+    return np.degrees(np.arccos(np.clip(cos, -1, 1)))
+
+
+def mid(a, b):
+    return (J[a] + J[b]) / 2
+
+
+def incl(v):
+    """Angle of a vector above the horizontal, degrees."""
+    return np.degrees(np.arctan2(v[:, 1], np.linalg.norm(v[:, [0, 2]], axis=1)))
+
+
+def pr(name, x, fmt="{:.0f}"):
+    print(f"  {name:38s} " + fmt.format(x))
+
+
+sh, hp, an = mid("lsh", "rsh"), mid("lhip", "rhip"), mid("lan", "ran")
+print(f"{kind} [{src}] {T} frames at {fps:.0f} fps = {T / fps:.2f} s")
+if kind == "pushup":
+    elbow = (ang(J["lsh"], J["lel"], J["lwr"]) + ang(J["rsh"], J["rel"], J["rwr"])) / 2
+    arm_len = (np.linalg.norm(J["lsh"] - J["lel"], axis=1) + np.linalg.norm(J["lel"] - J["lwr"], axis=1)).mean()
+    sh_h = (sh[:, 1] - mid("lwr", "rwr")[:, 1]) / arm_len
+    bottom, top = sh_h.argmin(), sh_h.argmax()
+    pr("elbow angle top / bottom (deg)", f"{elbow[top]:.0f} / {elbow[bottom]:.0f}", "{}")
+    pr("shoulder height over wrist, bottom (x arm)", sh_h[bottom], "{:.2f}")
+    pr("body line (shoulder->ankle) top / bottom", f"{-incl(an - sh)[top]:.0f} / {-incl(an - sh)[bottom]:.0f} deg", "{}")
+    hip_sag = ang(J["lsh"], J["lhip"], J["lan"])
+    pr("hip angle (180 = straight) min", hip_sag.min())
+    hw = np.linalg.norm(J["lwr"] - J["rwr"], axis=1).mean() / np.linalg.norm(J["lsh"] - J["rsh"], axis=1).mean()
+    pr("hand width / shoulder width", hw, "{:.2f}")
+    flare = (ang(J["lhip"], J["lsh"], J["lel"]) + ang(J["rhip"], J["rsh"], J["rel"])) / 2
+    pr("upper arm to torso angle at bottom", flare[bottom])
+    wrist_vs_sh = (mid("lwr", "rwr") - sh)
+    body_dir = (sh - hp) / np.linalg.norm(sh - hp, axis=1, keepdims=True)
+    pr("wrists ahead(+)/behind(-) shoulders, bottom (x arm)", (wrist_vs_sh[bottom] @ body_dir[bottom]) / arm_len, "{:+.2f}")
+    s = sh_h - sh_h.min()
+    down = s < 0.5 * s.max()
+    pr("share of the loop in the lower half", down.mean(), "{:.2f}")
+elif kind == "climber":
+    for side in ("l", "r"):
+        hipf = ang(sh, J[f"{side}hip"], J[f"{side}kn"])
+        knee = ang(J[f"{side}hip"], J[f"{side}kn"], J[f"{side}an"])
+        pr(f"{side}: hip angle min (torso-thigh, deg)", hipf.min())
+        pr(f"{side}: knee angle at that frame", knee[hipf.argmin()])
+    leg_len = (np.linalg.norm(J["lhip"] - J["lkn"], axis=1) + np.linalg.norm(J["lkn"] - J["lan"], axis=1)).mean()
+    feet_y = np.stack([J["lft"][:, 1], J["rft"][:, 1]], 1)
+    floor = np.percentile(feet_y.min(1), 10)
+    lift = (feet_y.max(1) - floor) / leg_len
+    pr("higher foot above floor, max (x leg)", lift.max(), "{:.2f}")
+    pr("frames with both feet near floor (<0.08 leg)", (lift < 0.08).mean(), "{:.2f}")
+    pr("hips above shoulders (x leg), mean", ((hp[:, 1] - sh[:, 1]) / leg_len).mean(), "{:+.2f}")
+    fwd = np.stack([ang(sh, J["lhip"], J["lkn"]), ang(sh, J["rhip"], J["rkn"])], 1).argmin(1)
+    switches = (np.diff(fwd) != 0).sum()
+    pr("leg switches in clip", switches)
+    pr("seconds per drive (approx)", T / fps / max(switches, 1), "{:.2f}")
+elif kind == "squat":
+    knee = (ang(J["lhip"], J["lkn"], J["lan"]) + ang(J["rhip"], J["rkn"], J["ran"])) / 2
+    b = knee.argmin()
+    thigh = np.linalg.norm(J["lhip"] - J["lkn"], axis=1).mean()
+    pr("knee angle standing / bottom", f"{knee.max():.0f} / {knee[b]:.0f}", "{}")
+    pr("hip below(-)/above(+) knee at bottom (x thigh)", (hp[b, 1] - mid("lkn", "rkn")[b, 1]) / thigh, "{:+.2f}")
+    pr("torso lean from vertical at bottom", 90 - incl(sh - hp)[b])
+    arm = (ang(J["lhip"], J["lsh"], J["lwr"]) + ang(J["rhip"], J["rsh"], J["rwr"])) / 2
+    pr("arm raise (hip-shoulder-wrist) at bottom", arm[b])
+    pr("arm raise standing (first frame)", arm[0])
+    pr("stance: ankle width / hip width", np.linalg.norm(J["lan"] - J["ran"], axis=1).mean()
+       / np.linalg.norm(J["lhip"] - J["rhip"], axis=1).mean(), "{:.2f}")
+    dip = knee < knee.max() - 0.5 * (knee.max() - knee.min())
+    pr("seconds in the lower half", dip.sum() / fps, "{:.2f}")
+    still = np.abs(np.gradient(knee)) * fps < 20
+    pr("seconds nearly still", still.sum() / fps, "{:.2f}")
