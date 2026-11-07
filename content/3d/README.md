@@ -127,6 +127,7 @@ the hips track, and a standing T-pose as frame 0. Y is up, +X is the character's
 | `motion_side_plank_family.py` | Side plank variations | `full` (star), `kneeling`, `crunch` |
 | `motion_bird_dog.py` | Bird Dog | On hands and knees, opposite arm and leg reach, 5.9 s per side |
 | `motion_floor_family.py` | Floor work | `superman`, `swimmer`, `bicycle-crunch`, `scissor-kicks`, `windscreen-wipers`, `reverse-crunch-hug`, `v-sit-twist`, `one-leg-bridge`, `reverse-plank` |
+| `motion_warmup_family.py` | Warm-up and stretch (proposed) | `head-rolls`, `shoulder-rolls`, `arm-circles`, `arm-swings`, `torso-twists`, `hip-circles`, `knee-hugs`, `hamstring-stretch`, `quad-stretch`, `overhead-reach`, `chest-opener`, `triceps-stretch`, `shoulder-stretch`; marked `proposed` in `clips.json` until the list is approved |
 | `motion_legs_family.py` | Standing work | One-leg squats and hops, deadlift, lunges, split squats, chair squats, marching, rope skip, boxing, skater, hops, shuffles, drop-and-touch, burpees, squat thrusts, long jumps |
 
 Families take the variant as a third argument (`motionArgs` in `clips.json`). `body.py`

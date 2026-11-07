@@ -1603,6 +1603,155 @@
         "automatic": "passed",
         "ownerApproved": false
       }
+    },
+    {
+      "exercise": "head-rolls",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "head-rolls"
+      ],
+      "view": "stand",
+      "posterAt": 0.25,
+      "proposed": "warm-up"
+    },
+    {
+      "exercise": "shoulder-rolls",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "shoulder-rolls"
+      ],
+      "view": "stand",
+      "posterAt": 0.25,
+      "proposed": "warm-up"
+    },
+    {
+      "exercise": "arm-circles",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "arm-circles"
+      ],
+      "view": "stand",
+      "posterAt": 0.25,
+      "proposed": "warm-up"
+    },
+    {
+      "exercise": "arm-swings",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "arm-swings"
+      ],
+      "view": "stand",
+      "posterAt": 0.25,
+      "proposed": "warm-up"
+    },
+    {
+      "exercise": "torso-twists",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "torso-twists"
+      ],
+      "view": "stand",
+      "posterAt": 0.25,
+      "proposed": "warm-up"
+    },
+    {
+      "exercise": "hip-circles",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "hip-circles"
+      ],
+      "view": "stand",
+      "posterAt": 0.25,
+      "proposed": "warm-up"
+    },
+    {
+      "exercise": "knee-hugs",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "knee-hugs"
+      ],
+      "view": "stand",
+      "posterAt": 0.25,
+      "proposed": "warm-up"
+    },
+    {
+      "exercise": "hamstring-stretch",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "hamstring-stretch"
+      ],
+      "view": "floor",
+      "posterAt": 0.5,
+      "proposed": "stretch",
+      "camera": [
+        "--floor-yaw",
+        "0",
+        "--floor-elev",
+        "12"
+      ]
+    },
+    {
+      "exercise": "quad-stretch",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "quad-stretch"
+      ],
+      "view": "stand-side",
+      "posterAt": 0.5,
+      "proposed": "stretch",
+      "mirror": true,
+      "props": [
+        {
+          "type": "chair",
+          "frame": 2,
+          "touch": [
+            "RightHand"
+          ],
+          "place": "rail"
+        }
+      ]
+    },
+    {
+      "exercise": "overhead-reach",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "overhead-reach"
+      ],
+      "view": "stand",
+      "posterAt": 0.5,
+      "proposed": "stretch"
+    },
+    {
+      "exercise": "chest-opener",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "chest-opener"
+      ],
+      "view": "stand-side",
+      "posterAt": 0.5,
+      "proposed": "stretch"
+    },
+    {
+      "exercise": "triceps-stretch",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "triceps-stretch"
+      ],
+      "view": "stand",
+      "posterAt": 0.5,
+      "proposed": "stretch",
+      "mirror": true
+    },
+    {
+      "exercise": "shoulder-stretch",
+      "motion": "scripts/motion_warmup_family.py",
+      "motionArgs": [
+        "shoulder-stretch"
+      ],
+      "view": "stand",
+      "posterAt": 0.5,
+      "proposed": "stretch",
+      "mirror": true
     }
   ],
   "format": {
@@ -1610,5 +1759,6 @@
     "fps": 30,
     "background": "#E3E4E6",
     "decision": "docs/decisions/0006-exercise-clip-format-and-review.md"
-  }
+  },
+  "notes": "Entries with \"proposed\" are warm-up or stretch moves awaiting the owner's approval of the list (plan, open question 6); they are not in the catalog yet."
 }

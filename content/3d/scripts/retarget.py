@@ -170,7 +170,7 @@ def level_contacts(scene, arm, mesh, contacts, floor_z, intended, scale, root):
             continue
         scene.frame_set(t + 1)
         pb = arm.pose.bones[root]
-        for _ in range(2):
+        for _ in range(6):  # converges in 2-3 passes; a bent body (a bridge) needs more
             co = world_coords(mesh)
 
             def lowest(keys):
@@ -316,6 +316,8 @@ def main():
         print("contacts declared by the motion:", ", ".join(k for k in names if C[1:, names.index(k)].any()))
     ground(scene, arm, mesh, contacts, floor_z, intended, scale, rest[order[0]], order[0])
     level_contacts(scene, arm, mesh, contacts, floor_z, intended, scale, order[0])
+    # Tipping keeps the lowest contact where it was, so ground again to put it on the floor.
+    ground(scene, arm, mesh, contacts, floor_z, intended, scale, rest[order[0]], order[0])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(args.out), export_format="GLB", export_animations=True)
     if args.blend:

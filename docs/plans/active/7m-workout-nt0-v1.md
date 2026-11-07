@@ -13,6 +13,9 @@ Active. M0 đang làm trên nhánh `m0-spec-foundation`. Spike chọn nhân vậ
 3. Ước lượng 3–4 tuần làm việc khi AI viết code có thực tế không? Phần nào dễ trễ nhất?
 4. Có nên giữ tên "7M Workout Nt0" khi phát hành công khai không (mục "Rủi ro và phục hồi")?
 5. Còn rủi ro nào chưa được nêu?
+6. Duyệt danh sách động tác khởi động và giãn cơ (đề xuất, chưa vào catalog). Các động tác chọn theo kiểu phổ biến, giống phần khởi động và giãn cơ của J&J:
+   - Khởi động, 8 động tác × 20 giây ≈ 2 phút 40: xoay cổ, xoay vai, xoay tay, vung tay qua ngực, xoay thân, xoay hông, ôm gối luân phiên, dậm chân tại chỗ (dùng lại clip có sẵn).
+   - Giãn cơ, 6 động tác × 30 giây ≈ 3 phút: giãn đùi sau khi ngồi, giãn đùi trước có vịn ghế (từng bên), vươn người qua đầu, mở ngực, giãn tay sau qua đầu (từng bên), kéo tay ngang ngực (từng bên).
 
 ## Kết quả cần đạt
 
