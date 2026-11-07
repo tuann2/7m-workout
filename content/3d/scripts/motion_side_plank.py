@@ -13,6 +13,7 @@ import sys
 
 import numpy as np
 
+import body as body_lib
 import soma
 from soma import I, rx, rz
 
@@ -72,11 +73,11 @@ def pose(breath):
     # Turn about the vertical only, so the palm stays down: ry(t) takes -X to (-cos t, 0, sin t).
     fore = soma.unit(WRIST - ELBOW)
     soma.setr(G, "RightHand", soma.ry(np.arctan2(fore[2], -fore[0])))
-    # Top arm: hand on the hip, elbow up and back.
-    hip = x[I["LeftLeg"]]
+    # Top arm straight along the side of the body, hand toward the thigh (as J&J).
     up = soma.unit(x[I["LeftArm"]] - x[I["RightArm"]])  # the body's left side points up
-    hand_on_hip = hip + up * 0.06 + np.array([0.04, 0.0, 0.03])
-    soma.arm_ik(N, G, x, "Left", hand_on_hip, pole=up * 0.6 + np.array([-0.2, 0.0, -0.8]))
+    along = soma.unit(x[I["LeftLeg"]] - x[I["LeftArm"]])
+    _, Rf = body_lib.arm_dir(G, "Left", soma.unit(along + up * 0.32), palm=-up, elbow=np.radians(5))
+    body_lib.relax_fingers(G, "Left", Rf, np.radians(10))
     # Top foot stacked on the bottom one, a little ahead.
     left_foot = x[I["RightFoot"]] + up * soma.seg(N, "LeftLeg", "RightLeg") * 0.85 + np.array([FEET_STAGGER, 0, 0])
     soma.leg_ik(N, G, x, "Left", left_foot, pole=[1.0, 0.0, 0.2])

@@ -64,7 +64,7 @@ def build(p):
     return G, hips
 
 
-rest = dict(lift=0.0, reach=np.radians(25))
+rest = dict(lift=0.0, reach=REACH)   # arms stay toward the knees at rest too (as J&J)
 top = dict(lift=LIFT, reach=REACH)
 keys = [(rest, TIMES[0]), (rest, TIMES[1]), (top, TIMES[2]), (top, TIMES[3]), (rest, 0)]
 frames = [build(p) for p in body.timeline(keys)]

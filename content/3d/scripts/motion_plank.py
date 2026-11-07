@@ -12,13 +12,14 @@ import sys
 
 import numpy as np
 
+import body as body_lib
 import soma
 from soma import I, rx, ry
 
 N = np.load(sys.argv[1])
 OUT = sys.argv[2]
 ELBOW_Y = float(os.environ.get("ELBOW_Y", 0.05))      # elbow joint above the floor (forearm on the mat)
-FOREARM_IN = np.radians(float(os.environ.get("FOREARM_IN", 12)))  # forearms angle in toward each other
+FOREARM_IN = np.radians(float(os.environ.get("FOREARM_IN", 25)))  # forearms angle in so the hands meet (clasped, as J&J)
 NECK_LIFT = float(os.environ.get("NECK_LIFT", 0.35))   # rad, head up from the body line (gaze just ahead)
 BREATH = np.radians(float(os.environ.get("BREATH", 1.2)))
 LOOP = int(os.environ.get("LOOP", 120))                # frames (4 s)
@@ -83,8 +84,11 @@ def pose(breath):
     x = soma.fk(N, G, hips)
     for side, sgn in (("Left", 1.0), ("Right", -1.0)):
         soma.arm_ik(N, G, x, side, WRIST[side], pole=[0.3 * sgn, -1.0, -0.4])
-        # Palm down, fingers along the forearm.
-        soma.setr(G, f"{side}Hand", ry(-sgn * np.pi / 2 + sgn * FOREARM_IN))
+        # Hands clasped: on their edge, palms facing each other, fingers curled round.
+        fore = np.array([-sgn * np.sin(FOREARM_IN), 0.0, np.cos(FOREARM_IN)])
+        hand = body_lib.hand_frame(side, fore, np.array([-sgn, -0.10, 0.0]))
+        soma.setr(G, f"{side}Hand", hand)
+        body_lib.fist(G, side, hand, np.radians(32))
     return G, hips
 
 

@@ -111,7 +111,7 @@ the hips track, and a standing T-pose as frame 0. Y is up, +X is the character's
 | `motion_mountain_climbers.py` | Mountain Climbers | Running style, legs half a cycle apart, hips level with the shoulders, 0.43 s per leg switch |
 | `motion_squat.py` | Squat | Stand, down, hold, up, stand in 4.3 s; arms reach forward, torso leans about 45 degrees |
 | `motion_jumping_jacks.py` | Jumping Jacks | Two cycles in 1.93 s; feet 0.7 to 2.9 hip widths, arms to about 165 degrees, turned palm-up so the elbows bend the way the joint allows (hands flare out at the sides, come in over the head), relaxed fingers, small hop |
-| `motion_plank.py` | Plank | Forearm plank held for a 4 s loop, slow breath in the mid back (forearms do not move) |
+| `motion_plank.py` | Plank | Forearm plank with the hands clasped, held for a 4 s loop, slow breath in the mid back (forearms do not move) |
 | `motion_side_plank.py` | Side Plank | Right forearm, body raised 15 degrees, top hand on the hip; the other side is the mirrored clip |
 | `motion_wall_sit.py` | Wall Sit (`one-leg`) | Thighs level, arms crossed, wall prop; `one-leg` holds the right leg out |
 | `motion_ab_crunch.py` | Abdominal Crunch | Knees 76 degrees, shoulders curl up with arms toward the knees, 3.2 s |
