@@ -130,7 +130,7 @@ def key(kind, ext, neck, foot):
 
 FOOT_DOG = -np.radians(22)    # heels pressed toward the floor in downward dog
 FOOT_UP = np.radians(40)      # up on the toes in upward dog
-dog = key("down-dog", 0.0, np.radians(25), FOOT_DOG)
+dog = key("down-dog", 0.0, np.radians(5), FOOT_DOG)   # head in line, not hanging below the hands
 swoop = key("swoop", np.radians(10), np.radians(-20), np.radians(10))
 up = key("up-dog", np.radians(40), np.radians(-30), FOOT_UP)
 keys = [(dog, TIMES[0]), (dog, TIMES[1]), (swoop, TIMES[2]), (up, TIMES[3]), (up, TIMES[4]), (dog, 0)]

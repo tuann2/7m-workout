@@ -231,8 +231,8 @@ def keys_for(v):
         a, b = dict(lean=D(50), f=D(12), t=D(38)), dict(lean=D(50), f=D(12), t=-D(38))
         return [(a, 52), (b, 52), (a, 0)]
     if v == "one-leg-bridge":
-        lo = dict(b=D(0), az=-0.45, ankle=0.0)
-        hi = dict(b=D(22), az=-0.45, ankle=0.0)
+        lo = dict(b=D(0), az=-0.45, ankle=0.0, h=D(10))
+        hi = dict(b=D(22), az=-0.45, ankle=0.0, h=D(32))   # chin in, so the head stays above the back
         return [(lo, 10), (lo, 24), (hi, 6), (hi, 25), (lo, 0)]
     if v == "reverse-plank":
         # Body angle where the shoulders sit a straight arm above the wrists.

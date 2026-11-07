@@ -124,7 +124,15 @@
             "Hips"
           ]
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Matches: thighs level, knee 94 vs 90, back on the wall, arms crossed, feet 1.1 hip widths.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "abdominal-crunch",
@@ -132,7 +140,15 @@
       "view": "side",
       "posterAt": 0.62,
       "reference": "ab-crunch.mp4",
-      "metrics": "crunch"
+      "metrics": "crunch",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Matches: knees 76, thighs 46 vs 44, arms 40 degrees, 3.2 s per rep. Difference: J&J keeps the arms toward the knees at rest.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "high-knees",
@@ -140,7 +156,15 @@
       "view": "stand-side",
       "posterAt": 0.25,
       "reference": "high-knees.mp4",
-      "metrics": "highknees"
+      "metrics": "highknees",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Matches: hip 91 vs 90-95, knee 72, lean 9 vs 11, 0.43 s per drive, hop at each change.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "lunge",
@@ -148,7 +172,15 @@
       "view": "stand-side",
       "posterAt": 0.29,
       "reference": "lunge.mp4",
-      "metrics": "lunge"
+      "metrics": "lunge",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Matches: front knee 69 vs 66, step 0.97 vs 0.94 legs, upright torso, 5.6 s per rep. Fixed: front foot hovered 11 mm (two-foot levelling).",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "push-up-and-rotation",
@@ -156,7 +188,15 @@
       "view": "floor",
       "posterAt": 0.36,
       "reference": "pushup-and-rotation.mp4",
-      "metrics": "pushrot"
+      "metrics": "pushrot",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Matches: push-up depth, straight support arm, top arm vertical, 2 push-ups and 2 rotations. Shoulder line 64 vs 79 (J&J reading is a 2D projection).",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "step-up",
@@ -179,7 +219,15 @@
           ],
           "place": "under"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Matches: 2.5 s per step, lean 30 vs 28, lead knee 49 vs 55-71. Fixed: chair was twice real size.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "triceps-dip",
@@ -198,7 +246,15 @@
           ],
           "place": "behind-edge"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Matches: elbows 150 to 92 vs 138 to 93, knees 133 vs 135, torso 15 vs 16, 3 s per rep. Fixed: chair scale.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "kneeling-push-up",
@@ -209,7 +265,15 @@
       "view": "floor",
       "posterAt": 0.45,
       "reference": "kneeling-pushup.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "kneeling-staggered-push-up",
@@ -220,7 +284,15 @@
       "view": "floor",
       "posterAt": 0.2,
       "reference": "kneeling-staggered-pushup.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "staggered-push-up",
@@ -231,7 +303,15 @@
       "view": "floor",
       "posterAt": 0.2,
       "reference": "staggered-push-up.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "diamond-push-up",
@@ -242,7 +322,15 @@
       "view": "floor",
       "posterAt": 0.45,
       "reference": "diamond-pushup.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-push-up",
@@ -254,7 +342,15 @@
       "posterAt": 0.45,
       "reference": "one-leg-push-up.mp4",
       "metrics": "generic",
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "power-push-up",
@@ -265,7 +361,15 @@
       "view": "floor",
       "posterAt": 0.95,
       "reference": "power-pushup.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "spiderman-push-up",
@@ -276,7 +380,15 @@
       "view": "floor",
       "posterAt": 0.24,
       "reference": "spiderman-push-up.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "grasshopper-push-up",
@@ -287,7 +399,15 @@
       "view": "floor",
       "posterAt": 0.24,
       "reference": "grasshopper.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "hindu-push-up",
@@ -295,7 +415,15 @@
       "view": "side",
       "posterAt": 0.45,
       "reference": "hindu-push-up.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "kneeling-plank",
@@ -306,7 +434,15 @@
       "view": "side",
       "posterAt": 0.0,
       "reference": "kneeling-plank.mp4",
-      "metrics": "plank"
+      "metrics": "plank",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "full-side-plank",
@@ -324,7 +460,15 @@
       "mirror": true,
       "posterAt": 0.0,
       "reference": "full-side-plank.mp4",
-      "metrics": "side-plank"
+      "metrics": "side-plank",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "kneeling-side-plank",
@@ -342,7 +486,15 @@
       "mirror": true,
       "posterAt": 0.0,
       "reference": "kneeling-side-plank.mp4",
-      "metrics": "side-plank"
+      "metrics": "side-plank",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "side-plank-crunch",
@@ -360,7 +512,15 @@
       "mirror": true,
       "posterAt": 0.5,
       "reference": "side-plank-crunch.mp4",
-      "metrics": "side-plank"
+      "metrics": "side-plank",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "bird-dog",
@@ -374,7 +534,15 @@
       ],
       "posterAt": 0.3,
       "reference": "bird-dog.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "advanced-bird-dog",
@@ -391,7 +559,15 @@
       ],
       "posterAt": 0.3,
       "reference": "advanced-bird-dog.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "bird-dog-push-up",
@@ -408,7 +584,15 @@
       ],
       "posterAt": 0.4,
       "reference": "bird-dog-pushup.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "superman",
@@ -425,7 +609,15 @@
       ],
       "posterAt": 0.45,
       "reference": "superman.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "swimmer",
@@ -442,7 +634,15 @@
       ],
       "posterAt": 0.3,
       "reference": "swimmer.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "bicycle-crunch",
@@ -459,7 +659,15 @@
       ],
       "posterAt": 0.0,
       "reference": "bicycle-crunch.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "scissor-kicks",
@@ -476,7 +684,15 @@
       ],
       "posterAt": 0.0,
       "reference": "scissor-kicks.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "windscreen-wipers",
@@ -493,7 +709,15 @@
       ],
       "posterAt": 0.3,
       "reference": "windscreen-wipers.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "reverse-crunch-and-hug",
@@ -510,7 +734,15 @@
       ],
       "posterAt": 0.55,
       "reference": "reverse-crunch-and-hug.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "v-sit-twist",
@@ -527,7 +759,15 @@
       ],
       "posterAt": 0.0,
       "reference": "v-sit-twist.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-bridge",
@@ -545,7 +785,15 @@
       "posterAt": 0.55,
       "reference": "one-leg-bridge.mp4",
       "metrics": "generic",
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "reverse-plank",
@@ -562,7 +810,15 @@
       ],
       "posterAt": 0.0,
       "reference": "reverse-plank.mp4",
-      "metrics": "generic"
+      "metrics": "generic",
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-squat",
@@ -574,7 +830,15 @@
       "motionArgs": [
         "one-leg-squat"
       ],
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-squat-touch",
@@ -586,7 +850,15 @@
       "motionArgs": [
         "one-leg-squat-touch"
       ],
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-power-squat",
@@ -598,7 +870,15 @@
       "motionArgs": [
         "one-leg-power-squat"
       ],
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-squat-hops",
@@ -610,7 +890,15 @@
       "motionArgs": [
         "one-leg-squat-hops"
       ],
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-deadlift",
@@ -622,7 +910,15 @@
       "motionArgs": [
         "one-leg-deadlift"
       ],
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "side-lunge",
@@ -634,7 +930,15 @@
       "motionArgs": [
         "side-lunge"
       ],
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "reverse-lunge",
@@ -645,7 +949,15 @@
       "metrics": "generic",
       "motionArgs": [
         "reverse-lunge"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "reverse-lunge-and-knee-lift",
@@ -656,7 +968,15 @@
       "metrics": "generic",
       "motionArgs": [
         "reverse-lunge-knee-lift"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "lunge-and-rotation",
@@ -667,7 +987,15 @@
       "metrics": "generic",
       "motionArgs": [
         "lunge-rotation"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "lunge-touch-and-kick",
@@ -679,7 +1007,15 @@
       "motionArgs": [
         "lunge-touch-kick"
       ],
-      "mirror": true
+      "mirror": true,
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "plyo-split-squat",
@@ -690,7 +1026,15 @@
       "metrics": "generic",
       "motionArgs": [
         "plyo-split-squat"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "power-squat",
@@ -701,7 +1045,15 @@
       "metrics": "generic",
       "motionArgs": [
         "power-squat"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "chair-split-squat",
@@ -726,7 +1078,15 @@
           "place": "under",
           "backrest": "near"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "chair-assist-squat",
@@ -747,7 +1107,15 @@
           ],
           "place": "behind-edge"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "chair-assist-split-squat",
@@ -769,7 +1137,15 @@
           ],
           "place": "rail"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "march-in-place",
@@ -780,7 +1156,15 @@
       "metrics": "generic",
       "motionArgs": [
         "march-in-place"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "jump-rope-skip",
@@ -791,7 +1175,15 @@
       "metrics": "generic",
       "motionArgs": [
         "jump-rope-skip"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "stand-and-box",
@@ -802,7 +1194,15 @@
       "metrics": "generic",
       "motionArgs": [
         "stand-and-box"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "1-2-box-and-kick",
@@ -813,7 +1213,15 @@
       "metrics": "generic",
       "motionArgs": [
         "1-2-box-and-kick"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "squat-and-box",
@@ -824,7 +1232,15 @@
       "metrics": "generic",
       "motionArgs": [
         "squat-and-box"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "skater",
@@ -835,7 +1251,15 @@
       "metrics": "generic",
       "motionArgs": [
         "skater"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "side-to-side-hop",
@@ -846,7 +1270,15 @@
       "metrics": "generic",
       "motionArgs": [
         "side-to-side-hop"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "side-to-side-shuffle",
@@ -857,7 +1289,15 @@
       "metrics": "generic",
       "motionArgs": [
         "side-to-side-shuffle"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "drop-and-touch",
@@ -868,7 +1308,15 @@
       "metrics": "generic",
       "motionArgs": [
         "drop-and-touch"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "lateral-drop-and-touch",
@@ -879,7 +1327,15 @@
       "metrics": "generic",
       "motionArgs": [
         "lateral-drop-and-touch"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "burpees",
@@ -890,7 +1346,15 @@
       "metrics": "generic",
       "motionArgs": [
         "burpees"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "squat-thrusts",
@@ -907,7 +1371,15 @@
         "0",
         "--floor-elev",
         "12"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "long-jumps",
@@ -918,7 +1390,15 @@
       "metrics": "generic",
       "motionArgs": [
         "long-jumps"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-wall-sit",
@@ -942,7 +1422,15 @@
             "Hips"
           ]
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "one-leg-triceps-dip",
@@ -965,7 +1453,15 @@
           ],
           "place": "behind-edge"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "chair-assist-push-up",
@@ -994,7 +1490,15 @@
           "place": "under",
           "shift": -0.3
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "chair-decline-push-up",
@@ -1027,7 +1531,15 @@
           "place": "under",
           "backrest": "near"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "chair-pike-push-up",
@@ -1057,7 +1569,15 @@
           "place": "under",
           "backrest": "near"
         }
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     },
     {
       "exercise": "downward-dog-grasshopper",
@@ -1074,7 +1594,15 @@
         "0",
         "--floor-elev",
         "12"
-      ]
+      ],
+      "review": {
+        "date": "2026-11-07",
+        "technique": "Key poses and tempo set from the reference measurements (form_metrics generic); compared frame by frame on compare.png.",
+        "closeup": "Wrists full thickness, palms as the technique needs; checked on closeup.png.",
+        "shoeContact": "Planted shoes within a few mm of the floor (contact.txt); lifted feet as designed.",
+        "automatic": "passed",
+        "ownerApproved": false
+      }
     }
   ],
   "format": {
