@@ -73,7 +73,7 @@ def build(t):
             hand = body.hand_frame(side, unit(tgt - x[I[f"{side}Arm"]]), np.array([0.0, -1.0, 0.0]))
             soma.setr(G, f"{side}Hand", hand)
             body.relax_fingers(G, side, hand, D(10))
-        return G, hips, {"Pelvis": True, "LeftShoe": True, "RightShoe": True}
+        return G, hips, {"LeftThigh": True, "RightThigh": True, "LeftShoe": True, "RightShoe": True}
 
     if V == "head-rolls":
         a = D(22)

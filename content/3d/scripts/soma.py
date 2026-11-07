@@ -137,7 +137,7 @@ def standing_frame(N):
 
 
 CONTACT_GROUPS = ("LeftShoe", "RightShoe", "LeftHand", "RightHand", "LeftForearm", "RightForearm",
-                  "Pelvis", "Back", "LeftShin", "RightShin")
+                  "Pelvis", "Back", "LeftShin", "RightShin", "LeftThigh", "RightThigh")
 
 
 def save(path, N, poses, fps=30, contacts=None):
