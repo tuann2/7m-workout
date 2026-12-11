@@ -22,6 +22,8 @@ Start with the smallest authoritative surface.
 - [`runbooks/ios.md`](runbooks/ios.md) and
   [`runbooks/android.md`](runbooks/android.md): verified commands to build,
   test, and launch each app, plus known gaps.
+- [`../content/3d/`](../content/3d/README.md): 3D character, motion and render
+  scripts for the exercise clips.
 - [`plans/`](plans/README.md): optional locations for multi-session plans.
 - [`patterns/encoding-invariants.md`](patterns/encoding-invariants.md): turn
   accepted architecture, reliability, security, and quality rules into native
